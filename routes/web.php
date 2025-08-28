@@ -1,6 +1,7 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminAuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -8,12 +9,15 @@ use App\Http\Controllers\AdminController;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', [AdminController::class, 'index']);
+// Page de connexion (racine)
+Route::get('/', [AdminAuthController::class, 'showLoginForm'])->name('admin.login');
+Route::post('/login', [AdminAuthController::class, 'login'])->name('admin.login.submit');
+Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
-// Routes pour l'administration (CORRECTION: suppression du double préfixe)
-Route::prefix('admin')->group(function () {
-    // Route principale
-    Route::get('/', [AdminController::class, 'index'])->name('admin.indexWithFullGitCheck');
+// Routes admin protégées
+Route::middleware('admin.auth')->group(function () {
+    // Dashboard principal
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
     
     // Routes pour la gestion des projets
     Route::put('/update/{id}', [AdminController::class, 'update'])->name('admin.update');
