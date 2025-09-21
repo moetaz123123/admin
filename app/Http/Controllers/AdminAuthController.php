@@ -24,7 +24,7 @@ class AdminAuthController extends Controller
         return view('auth.login');
     }
 
-    /**
+/**
      * Traiter la tentative de connexion admin
      */
     public function login(Request $request)
@@ -50,34 +50,25 @@ class AdminAuthController extends Controller
         $remember = $request->has('remember');
 
         try {
-            // Vérifier si l'utilisateur existe dans la base de données
-            $user = User::where('email', $credentials['email'])->first();
+            // Utiliser la méthode Auth::attempt() pour une approche plus sécurisée
+            // Cette méthode ne révèle pas si l'email existe ou non
+            if (Auth::attempt($credentials, $remember)) {
+                // Connexion réussie
+                $request->session()->regenerate();
+                
+                // Mettre à jour la dernière connexion
+                Auth::user()->update([
+                    'last_login_at' => now(),
+                ]);
 
-            if (!$user) {
-                return back()
-                    ->withErrors(['credentials' => 'Ces identifiants ne correspondent à aucun compte administrateur.'])
-                    ->withInput($request->except('password'));
+                return redirect()
+                    ->route('admin.dashboard');
             }
 
-            // Vérifier le mot de passe
-            if (!Hash::check($credentials['password'], $user->password)) {
-                return back()
-                    ->withErrors(['credentials' => 'Le mot de passe est incorrect.'])
-                    ->withInput($request->except('password'));
-            }
-
-            // Connecter l'utilisateur
-            Auth::login($user, $remember);
-
-            // Mettre à jour la dernière connexion
-            $user->update([
-                'last_login_at' => now(),
-            ]);
-
-            // Rediriger vers le dashboard avec un message de succès
-            return redirect()
-                ->route('admin.dashboard')
-                ->with('success', 'Connexion réussie ! Bienvenue dans le panneau d\'administration.');
+            // Échec de connexion - message générique pour ne pas révéler d'informations
+            return back()
+                ->withErrors(['credentials' => 'Email ou mot de passe incorrect.'])
+                ->withInput($request->except('password'));
 
         } catch (\Exception $e) {
             return back()
@@ -85,7 +76,6 @@ class AdminAuthController extends Controller
                 ->withInput($request->except('password'));
         }
     }
-
     /**
      * Déconnecter l'admin
      */

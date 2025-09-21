@@ -2,26 +2,61 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+         <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin - Gestion des Projets</title>
-      <link rel="stylesheet" href="{{ asset('styles.css') }}">
-
-
-    <link rel="icon" type="image/png" href="{{ asset('logo.webp') }}">
+     <link rel="stylesheet" href="{{ asset('styles.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="{{ asset('logo.webp') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
 </head>
 <body>
+<div aria-live="polite" aria-atomic="true" class="position-relative">
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
 
+            @if(session('success'))
+                <div id="flashToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+                        </div>
+
+                    </div>
+                </div>
+            @endif
+            @if(session('error'))
+                <div id="flashToastError" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="7000">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-times-circle me-2"></i>{{ session('error') }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            @endif
+            @if(session('deleted'))
+                <div id="flashToastDeleted" class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="7000">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="fas fa-trash-alt me-2"></i>{{ session('deleted') }}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            @endif
+        </div>
+    </div>
     <!-- Loading overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-overlay" id="loadingOverlay" aria-live="polite" aria-busy="true">
         <div class="loading-content">
             <div class="spinner-border text-primary mb-3" role="status">
                 <span class="visually-hidden">Chargement...</span>
             </div>
-            <h5>Mise à jour en cours...</h5>
-            <p class="text-muted mb-0">Veuillez patienter pendant l'exécution du script.</p>
+            <h5 id="loadingTitle">Mise à jour en cours...</h5>
+            <p class="text-muted mb-0" id="loadingSubtitle">Veuillez patienter pendant l'exécution du script.</p>
         </div>
     </div>
 
@@ -29,7 +64,8 @@
     <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
     <div class="drawer" id="projectDrawer">
         <div class="drawer-header">
-            <button type="button" class="drawer-close" onclick="closeDrawer()">
+
+ <button type="button" class="drawer-close" onclick="closeDrawer()">
                 <i class="fas fa-times"></i>
             </button>
             <h4 class="mb-1">
@@ -167,7 +203,10 @@
                     <i class="fas fa-calendar-alt me-2"></i>
                     Renouveler l'abonnement du projet
                 </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+
+<button type="button" class="drawer-close" data-bs-dismiss="modal" aria-label="Close">
+    <i class="fas fa-times"></i>
+</button>             
             </div>
             <form id="subscriptionForm" method="POST">
                 @csrf
@@ -203,6 +242,8 @@
     </div>
 </div>
 
+
+
     <!-- En-tête admin -->
     <div class="admin-header">
         <div class="container">
@@ -216,13 +257,13 @@
                 </div>
                 <div class="col-md-4 text-end">
                     <div class="header-actions">
-                        <button type="button" class="btn btn-add-project" onclick="openDrawer()">
-                            <i class="fas fa-plus me-2"></i>
+                        <button type="button" class="btn-add-project" onclick="openDrawer()">
+                            <i class="bi bi-plus-circle me-1"></i>
                             Ajouter un projet
                         </button>
                         <form action="{{ route('admin.logout') }}" method="POST" class="d-inline logout-form">
                             @csrf
-                            <button type="submit" class="btn btn-logout" title="Se déconnecter">
+                            <button type="submit" class="btn-logout" title="Se déconnecter">
                                 <i class="fas fa-sign-out-alt me-1"></i>
                                 <span class="logout-text">Déconnexion</span>
                             </button>
@@ -232,53 +273,110 @@
             </div>
         </div>
     </div>
-
-    <!-- Contenu principal -->
-    <div class="container">
-        <!-- Carte globale pour tout le contenu -->
-        <div class="global-table-card">
-            <!-- Filtre de recherche -->
-            <div class="filter-controls-flex-row">
-                <!-- Search centré -->
-                <div class="filter-search">
-                    <div class="input-group">
-                        <span class="input-group-text bg-primary text-white">
-                            <i class="fas fa-search"></i>
-                        </span>
-                        <input type="text" 
-                               class="form-control" 
-                               id="tenantFilter" 
-                               placeholder="Rechercher par nom de tenant..."
-                               onkeyup="filterTenants()"
-                               autocomplete="off"
-                               spellcheck="false"
-                               maxlength="100">
-                        <button class="btn btn-outline-secondary" type="button" onclick="clearFilter()">
-                            <i class="fas fa-times"></i>
-                        </button>
+<!-- Cartes de statistiques -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <!-- Carte 1: Total des tenants -->
+                <div class="stat-card stat-card-primary">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
                     </div>
-                    <small class="text-muted mt-1 d-block text-center text-md-start">
-                        <span id="filterResults"></span>
-                    </small>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ $dashboardStats['total_tenants'] ?? 0 }}</div>
+                        <div class="stat-label">Total Tenants</div>
+                    </div>
                 </div>
 
-                <!-- Boutons de contrôle -->
-                <div class="control-buttons">
-                    <button class="btn btn-toggle-view" onclick="toggleAllProjects()" id="toggleBtn">
-                        <i class="fas fa-expand-arrows-alt me-1"></i>
-                        <span id="toggleText">Tout développer</span>
-                    </button>
-                    <div class="display-select">
-                        <select id="displayLimit" onchange="updateDisplayLimit()">
-                            <option value="5" selected>Afficher 5</option>
-                            <option value="10">Afficher 10</option>
-                            <option value="25">Afficher 25</option>
-                            <option value="50">Afficher 50</option>
-                            <option value="all">Afficher tous</option>
-                        </select>
+                <!-- Carte 2: Total des projets -->
+                <div class="stat-card stat-card-success">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ $dashboardStats['total_projects'] ?? 0 }}</div>
+                        <div class="stat-label">Total Projets</div>
+                    </div>
+                </div>
+
+
+                <!-- Carte 5: Projets mis à jour récemment -->
+                <div class="stat-card stat-card-success">
+                    <div class="stat-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ $dashboardStats['recently_updated_projects'] ?? 0 }}</div>
+                        <div class="stat-label">Mise à jour (7j)</div>
+                    </div>
+                </div>
+
+                <!-- Carte 6: Projets jamais mis à jour -->
+                <div class="stat-card stat-card-danger">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number">{{ $dashboardStats['never_updated_projects'] ?? 0 }}</div>
+                        <div class="stat-label">Jamais mis à jour</div>
                     </div>
                 </div>
             </div>
+</div>
+</div>
+ <!-- Contenu principal -->
+    <div class="container">
+        <!-- Carte globale pour tout le contenu -->
+        <div class="global-table-card">
+                    <!-- Filtre de recherche et contrôles sur la même ligne -->
+        <div class="filter-controls-flex-row">
+            <!-- Search centré -->
+<!-- Search centré -->
+<div class="filter-search">
+    <div class="search-input-wrapper">
+        <div class="search-icon">
+            <i class="fas fa-search"></i>
+        </div>
+        <input type="text" 
+               class="search-input" 
+               id="tenantFilter" 
+               placeholder="Rechercher par nom de tenant..."
+               onkeyup="filterTenants(); toggleClearButton()"
+               oninput="toggleClearButton()"
+               autocomplete="off"
+               spellcheck="false"
+               maxlength="100">
+        <button class="clear-button" type="button" onclick="clearFilter()" id="clearButton">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div>
+        <small class="text-muted">
+            <span id="filterResults"></span>
+        </small>
+    </div>
+</div>
+            <!-- Boutons de contrôle -->
+            <div class="control-buttons">
+                <button class="btn btn-toggle-view" onclick="toggleAllProjects()" id="toggleBtn">
+                    <i class="fas fa-expand-arrows-alt me-1"></i>
+                    <span id="toggleText">Tout développer</span>
+                </button>
+                <a href="{{ route('admin.stats') }}" class="btn btn-info btn-stats">
+                    <i class="fas fa-chart-bar me-1"></i>
+                    <span>Stats</span>
+                </a>
+                <div class="display-select">
+                    <select id="displayLimit" onchange="updateDisplayLimit()">
+                        <option value="5" selected>Afficher 5</option>
+                        <option value="10">Afficher 10</option>
+                        <option value="25">Afficher 25</option>
+                        <option value="50">Afficher 50</option>
+                        <option value="all">Afficher tous</option>
+                    </select>
+                </div>
+            </div>
+        </div>
 
         <!-- DESKTOP TABLE VIEW -->
         <div class="responsive-table-wrapper">
@@ -305,54 +403,108 @@
                             @php
                                 $firstProject = $projects->first();
                             @endphp
-                            <tr class="tenant-row" data-tenant-id="{{ $tenantId }}" onclick="toggleProjects('{{ $tenantId }}')">
+<tr class="tenant-row" data-tenant-id="{{ $tenantId }}">
                                 <td>
                                     <div class="d-flex align-items-center">
-                                        <i class="fas fa-chevron-right expand-icon me-3" id="icon-{{ $tenantId }}"></i>
+                                        <i class="fas fa-chevron-right expand-icon me-3" id="icon-{{ $tenantId }}" onclick="toggleProjects('{{ $tenantId }}')" style="cursor: pointer;"></i>
                                         <div>
                                             <strong class="text-truncate-sm">{{ $firstProject->tenant_name }}</strong>
                                         </div>
                                     </div>
                                 </td>
+
+
+<td>
+    <div class="inline-email-container">
+
+   <input type="email" style="
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xs);
+    font-size: 0.75rem;
+    width: 180px;
+    transition: all var(--transition-normal);
+    outline: none;
+"
+onfocus="
+    this.style.borderColor='#2563eb';
+    this.style.boxShadow='0 0 0 0.15rem rgba(30, 64, 175, 0.25)';
+"
+onblur="
+    this.style.borderColor='#d1d5db';
+    this.style.boxShadow='none';
+"
+class="email-input inline-email-input"
+value="{{ $firstProject->tenant_email ?? '' }}"
+data-original="{{ $firstProject->tenant_email ?? '' }}"
+data-tenant-id="{{ $firstProject->tenant_id ?? $tenantId ?? 0 }}"
+id="inline-email-{{ $firstProject->tenant_id ?? $tenantId ?? 0 }}">
+        <button id="inline-email-save-{{ $firstProject->tenant_id ?? $tenantId ?? 0 }}" 
+                class="btn-save-email-inline" 
+                disabled>
+            <i class="fas fa-save"></i>
+        </button>
+    </div>
+</td>
+
                                 <td>
-                                    <div class="email-compact">{{ $firstProject->tenant_email }}</div>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span class="projects-count-display">
+                                            <i class="fas fa-folder me-1"></i>
+                                            <strong>{{ $projects->count() }}</strong> projet{{ $projects->count() > 1 ? 's' : '' }}
+                                        </span>
+                                        <div class="tenant-actions">
+                                            <button type="button" 
+                                                    class="btn btn-primary btn-sm update-all-btn me-2"
+                                                    onclick="confirmUpdateAll('{{ $tenantId }}', '{{ $firstProject->tenant_name }}', {{ $projects->count() }})"
+                                                    title="Mettre à jour tous les projets de ce tenant">
+                                                <i class="fas fa-sync-alt"></i>
+                                                <span class="btn-text">Update All</span>
+                                            </button>
+                                            <button type="button" 
+                                                    class="btn btn-danger btn-sm delete-tenant-btn"
+                                                    onclick="confirmDeleteTenant('{{ $tenantId }}', '{{ $firstProject->tenant_name }}', {{ $projects->count() }})"
+                                                    title="Supprimer le tenant et tous ses projets">
+                                                <i class="fas fa-trash-alt"></i>
+                                                <span class="btn-text">Supprimer</span>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </td>
-                                <td>
-                                    <span class="projects-count-display">
-                                        <i class="fas fa-folder me-1"></i>
-                                        <strong>{{ $projects->count() }}</strong> projet{{ $projects->count() > 1 ? 's' : '' }}
-                                    </span>
-                                </td>
-                            </tr>
-                            
+                            </tr>                            
                             <!-- Section des projets (collapsible) -->
-                            <tbody class="projects-collapse" id="projects-{{ $tenantId }}">
-                                <tr class="project-row">
-                                    <td colspan="3" class="p-0">
-                                        <div class="project-table-wrapper">
-                                            <table class="table project-table mb-0">
-                                                <thead>
-                                                    <tr>
-                                                        <th class="ps-5">
-                                                            <i class="fas fa-project-diagram me-2"></i>Nom du Projet
-                                                        </th>
-                                                        <th>
-                                                            <i class="fas fa-calendar-times me-2"></i>Abonnement Projet
-                                                        </th>
-                                                        <th>
-                                                            <i class="fas fa-calendar-plus me-2"></i>Créé le
-                                                        </th>
-                                                        <th>
-                                                            <i class="fas fa-sync-alt me-2"></i>Dernière MAJ
-                                                        </th>
-                                                        <th>
-                                                            <i class="fas fa-code-branch me-2"></i>Version Git
-                                                        </th>
-                                                        <th class="text-center sticky-actions">
-                                                            <i class="fas fa-tools me-2"></i>Actions
-                                                        </th>
-                                                    </tr>
-                                                </thead>
+                            <tr class="projects-collapse" id="projects-{{ $tenantId }}">
+                                <td colspan="3" class="p-0">
+                                    <div class="project-table-wrapper">
+                                        <table class="table project-table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <i class="fas fa-project-diagram me-2"></i>Nom du Projet
+                                                    </th>
+                                                    <th>
+                                                        <i class="fas fa-calendar-times me-2"></i>Abonnement Projet
+                                                    </th>
+                                                    <th>
+                                                        <i class="fas fa-calendar-plus me-2"></i>Créé le
+                                                    </th>
+                                                    <th>
+                                                        <i class="fas fa-sync-alt me-2"></i>Dernière MAJ
+                                                    </th>
+                                                    <th>
+                                                        <i class="fas fa-code-branch me-2"></i>Version Git
+                                                    </th>
+                                                    <th class="commit-date-col">
+                                                        <i class="fas fa-clock me-2"></i>Dernier commit
+                                                    </th>
+                                                    <th class="commit-author-col">
+                                                        <i class="fas fa-user-edit me-2"></i>Auteur
+                                                    </th>
+                                                    <th class="text-center sticky-actions">
+                                                        <i class="fas fa-tools me-2"></i>Actions
+                                                    </th>
+                                                </tr>
+                                            </thead>
                                             <tbody>
                                                 @foreach($projects as $project)
                                                     <tr>
@@ -371,18 +523,26 @@
                 $daysLeftInt = (int) $daysLeft;
                 
                 // NOUVEAU : Calcul détaillé du temps restant
-                if (!$isExpired) {
-                    $totalSeconds = $now->diffInSeconds($expiration, false);
-                    $days = floor($totalSeconds / 86400);
-                    $hours = floor(($totalSeconds % 86400) / 3600);
-                    $minutes = floor(($totalSeconds % 3600) / 60);
-                    $seconds = $totalSeconds % 60;
-                }
+                $totalSeconds = $now->diffInSeconds($expiration, false);
+                $days = floor($totalSeconds / 86400);
+                $hours = floor(($totalSeconds % 86400) / 3600);
+                $minutes = floor(($totalSeconds % 3600) / 60);
+                $seconds = $totalSeconds % 60;
             @endphp
-            <span class="subscription-badge {{ $isExpired ? 'subscription-expired' : ($isWarning ? 'subscription-warning' : 'subscription-valid') }}">
-                <i class="fas {{ $isExpired ? 'fa-times-circle' : ($isWarning ? 'fa-exclamation-triangle' : 'fa-check-circle') }} me-1"></i>
-                {{ $expiration->format('d/m/Y') }}
-            </span>
+            <div class="inline-renew-container">
+                <input type="date" class="inline-date-input" value="{{ $expiration->format('Y-m-d') }}" 
+                       data-original="{{ $expiration->format('Y-m-d') }}" data-project-id="{{ $project->id }}"
+                       data-created-at="{{ \Carbon\Carbon::parse($project->created_at)->format('Y-m-d') }}"
+                       id="inline-date-{{ $project->id }}" min="{{ \Carbon\Carbon::parse($project->created_at)->format('Y-m-d') }}">
+
+  <button id="inline-save-{{ $project->id }}" 
+        class="btn-save-inline" 
+        title="Sauvegarder" 
+        disabled 
+        data-renew-route="{{ route('admin.project.renew', $project->id) }}">
+    <i class="fas fa-save"></i>
+</button>
+            </div>
            <small class="text-muted date-compact d-block">
         <!-- NOUVEAU : Compteur en blocs colorés -->
         <div class="countdown-blocks" id="countdown-{{ $project->id }}" 
@@ -468,6 +628,24 @@
         @endif
     </td>
 
+    <td class="commit-date-col">
+        @if(!empty($project->last_commit_date))
+            <small class="text-muted date-compact d-block">
+                {{ \Carbon\Carbon::parse($project->last_commit_date)->format('d/m/Y H:i') }}
+            </small>
+        @else
+            <span class="text-muted">—</span>
+        @endif
+    </td>
+
+    <td class="commit-author-col">
+        @if(!empty($project->last_commit_author))
+            <small class="text-muted d-block">{{ $project->last_commit_author }}</small>
+        @else
+            <span class="text-muted">—</span>
+        @endif
+    </td>
+
     <td class="sticky-actions">
       <div class="project-actions">
         <a class="btn btn-access"
@@ -475,7 +653,7 @@
            target="_blank"
            title="Accéder au projet">
           <i class="fas fa-external-link-alt me-1"></i>
-          <span class="btn-text">Accéder</span>
+          <span class="btn-text">Access</span>
         </a>
         <form action="{{ route('admin.update', $project->id) }}" method="POST" class="d-inline update-form">
           @csrf
@@ -486,11 +664,11 @@
                   title="Mettre à jour le projet"
                   @if(!$project->lien_git) disabled title="Aucun lien Git configuré" @endif>
             <i class="fas fa-sync-alt"></i>
-            <span class="btn-text">Mise à jour</span>
+            <span class="btn-text">updated</span>
           </button>
         </form>
 
-    <button type="button" 
+                                                                    <button type="button" 
                                                                         class="btn btn-subscription subscription-btn-project"
                                                                         data-bs-toggle="modal"
                                                                         data-bs-target="#subscriptionModal"
@@ -498,12 +676,29 @@
                                                                         data-tenant-name="{{ $project->tenant_name }}"
                                                                         data-project-name="{{ $project->nom_projet }}"
                                                                         data-current-expiration="{{ $project->project_subscription_expire_at ? \Carbon\Carbon::parse($project->project_subscription_expire_at)->format('Y-m-d') : '' }}"
+                                                                        data-created-at="{{ \Carbon\Carbon::parse($project->created_at)->format('Y-m-d') }}"
                                                                         data-renew-route="{{ route('admin.project.renew', $project->id) }}"
                                                                         title="Renouveler l'abonnement">
                                                                     <i class="fas fa-calendar-alt me-1"></i>
-     <span class="btn-text">Renouveler</span>
-
+     <span class="btn-text">Renew</span>
                                                                 </button>
+
+                                                                <!-- Bouton de suppression du projet -->
+
+<!-- Bouton de suppression du projet (vue mobile) -->
+<form action="{{ route('admin.project.delete', $project->id) }}" method="POST" class="d-inline delete-project-form">
+    @csrf
+    @method('DELETE')
+    <button type="submit" 
+            class="btn btn-danger btn-sm delete-project-btn"
+            data-project-name="{{ $project->nom_projet }}"
+            data-tenant-name="{{ $project->tenant_name }}"
+            title="Supprimer ce projet"
+            onclick="return confirmDeleteProjectWithOverlay(event, '{{ $project->id }}', '{{ $project->nom_projet }}', '{{ $project->tenant_name }}')">
+        <i class="fas fa-trash-alt"></i>
+        Deleted
+    </button>
+</form>
 
       </div>
     </td>
@@ -515,7 +710,6 @@
                                     </div>
                                 </td>
                             </tr>
-                            </tbody>
                         @empty
                             <tr>
                                 <td colspan="3" class="text-center py-5">
@@ -543,20 +737,49 @@
         @php
             $firstProject = $projects->first();
         @endphp
-        <div class="tenant-card" data-tenant-id="{{ $tenantId }}">
-            <div class="tenant-header" onclick="toggleProjects('{{ $tenantId }}')">
-                <div class="tenant-info">
-                    <div class="tenant-details">
-                        <h3>{{ $firstProject->tenant_name }}</h3>
-                        <p>{{ $firstProject->tenant_email }}</p>
-                    </div>
+<div class="tenant-card" data-tenant-id="{{ $tenantId }}">
+            <div class="tenant-header">
+                <div class="tenant-info" onclick="toggleProjects('{{ $tenantId }}')">
+
+<div class="tenant-details">
+    <h3>{{ $firstProject->tenant_name }}</h3>
+
+<div class="inline-email-container">
+    <input type="email"
+           class="inline-email-input email-input"
+           value="{{ $firstProject->tenant_email ?? '' }}"
+           data-original="{{ $firstProject->tenant_email ?? '' }}"
+           data-tenant-id="{{ $firstProject->tenant_id ?? $tenantId ?? 0 }}"
+           id="mobile-inline-email-{{ $firstProject->tenant_id ?? $tenantId ?? 0 }}">
+    <button id="mobile-inline-email-save-{{ $firstProject->tenant_id ?? $tenantId ?? 0 }}"
+            class="btn-save-email-inline"
+            disabled>
+        <i class="fas fa-save"></i>
+    </button>
+</div>
+</div>
                     <div class="tenant-meta">
                         <span class="projects-count">{{ $projects->count() }} projet{{ $projects->count() > 1 ? 's' : '' }}</span>
                         <i class="fas fa-chevron-right mobile-chevron" id="mobile-icon-{{ $tenantId }}"></i>
                     </div>
                 </div>
+                <div class="tenant-actions-mobile">
+                    <button type="button" 
+                            class="btn btn-primary btn-sm update-all-btn me-2"
+                            onclick="confirmUpdateAll('{{ $tenantId }}', '{{ $firstProject->tenant_name }}', {{ $projects->count() }})"
+                            title="Mettre à jour tous les projets de ce tenant">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button type="button" 
+                            class="btn btn-danger btn-sm delete-tenant-btn"
+                            onclick="confirmDeleteTenant('{{ $tenantId }}', '{{ $firstProject->tenant_name }}', {{ $projects->count() }})"
+                            title="Supprimer le tenant et tous ses projets">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </div>
             </div>
-            
+
+
             <!-- CORRECTION: ID corrigé pour correspondre au JavaScript -->
             <div class="projects-list" id="mobile-projects-{{ $tenantId }}">
                 @foreach($projects as $project)
@@ -582,6 +805,7 @@
                                 </span>
                             @endif
                         </div>
+
                         <div class="project-meta">
                             <div class="meta-item">
                                 <span class="meta-label">Créé le</span>
@@ -608,6 +832,22 @@
                                 </span>
                             </div>
                             <div class="meta-item">
+                                <span class="meta-label">Dernier commit</span>
+                                <span class="meta-value">
+                                    @if(!empty($project->last_commit_date))
+                                        {{ \Carbon\Carbon::parse($project->last_commit_date)->format('d/m/Y H:i') }}
+                                    @else
+                                        —
+                                    @endif
+                                </span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Auteur</span>
+                                <span class="meta-value">
+                                    {{ $project->last_commit_author ?? '—' }}
+                                </span>
+                            </div>
+                            <div class="meta-item">
                                 <span class="meta-label">Expiration</span>
                                 <span class="meta-value">
                                     @if($project->project_subscription_expire_at)
@@ -617,13 +857,11 @@
                                         @php
                                             $expiration = \Carbon\Carbon::parse($project->project_subscription_expire_at);
                                             $now = \Carbon\Carbon::now();
-                                            if (!$expiration->isPast()) {
-                                                $totalSeconds = $now->diffInSeconds($expiration, false);
-                                                $days = floor($totalSeconds / 86400);
-                                                $hours = floor(($totalSeconds % 86400) / 3600);
-                                                $minutes = floor(($totalSeconds % 3600) / 60);
-                                                $seconds = $totalSeconds % 60;
-                                            }
+                                            $totalSeconds = $now->diffInSeconds($expiration, false);
+                                            $days = floor($totalSeconds / 86400);
+                                            $hours = floor(($totalSeconds % 86400) / 3600);
+                                            $minutes = floor(($totalSeconds % 3600) / 60);
+                                            $seconds = $totalSeconds % 60;
                                         @endphp
                                         @if(!$expiration->isPast())
                                             <div class="countdown-blocks" 
@@ -656,7 +894,7 @@
                         <div class="project-actions">
                             <a class="btn btn-access" href="http://{{ $project->tenant_name }}.cokitana.ddnsfree.com/{{ $project->nom_projet }}" target="_blank">
                                 <i class="fas fa-external-link-alt"></i>
-                                Accéder
+                                Access
                             </a>
                             <form action="{{ route('admin.update', $project->id) }}" method="POST" class="d-inline update-form">
                                 @csrf
@@ -666,7 +904,7 @@
                                         data-project-name="{{ $project->nom_projet }}"
                                         {{ !$project->lien_git ? 'disabled' : '' }}>
                                     <i class="fas fa-sync-alt"></i>
-                                    Mise à jour
+                                    Updated
                                 </button>
                             </form>
                             
@@ -679,10 +917,26 @@
                                     data-tenant-name="{{ $project->tenant_name }}"
                                     data-project-name="{{ $project->nom_projet }}"
                                     data-current-expiration="{{ $project->project_subscription_expire_at ? \Carbon\Carbon::parse($project->project_subscription_expire_at)->format('Y-m-d') : '' }}"
+                                    data-created-at="{{ \Carbon\Carbon::parse($project->created_at)->format('Y-m-d') }}"
                                     data-renew-route="{{ route('admin.project.renew', $project->id) }}">
                                 <i class="fas fa-calendar-alt"></i>
-                                Renouveler
+                                Renew
                             </button>
+
+                            <!-- Bouton de suppression du projet (vue mobile) -->
+                            <form action="{{ route('admin.project.delete', $project->id) }}" method="POST" class="d-inline delete-project-form">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" 
+                                        class="btn btn-danger btn-sm delete-project-btn"
+                                        data-project-name="{{ $project->nom_projet }}"
+                                        data-tenant-name="{{ $project->tenant_name }}"
+                                        title="Supprimer ce projet"
+                                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer le projet \'{{ $project->nom_projet }}\' du tenant \'{{ $project->tenant_name }}\' ? Cette action est irréversible.')">
+                                    <i class="fas fa-trash-alt"></i>
+                                    Deleted
+                                </button>
+                            </form>
                         </div>
                     </div>
                 @endforeach
@@ -714,17 +968,34 @@
             </div>
         </div>
     </div>
-
-    <footer class="text-center">
+<footer class="text-center">
         <small class="text-muted">
-            <i class="fas fa-info-circle me-1"></i>
-            Dashboard Admin © {{ now()->format('Y') }}
+             © Copyright Cokitana. All Rights Reserved {{ now()->format('Y') }}
         </small>
     </footer>
    <!-- Scripts -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
    <script src="{{ asset('admin.js') }}"></script>
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toastEl = document.getElementById('flashToast');
+        if (toastEl) {
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+        const toastErrEl = document.getElementById('flashToastError');
+        if (toastErrEl) {
+            const toastErr = new bootstrap.Toast(toastErrEl);
+            toastErr.show();
+        }
+        const toastDelEl = document.getElementById('flashToastDeleted');
+        if (toastDelEl) {
+            const toastDel = new bootstrap.Toast(toastDelEl);
+            toastDel.show();
+        }
+    });
+   </script>
 </body>
 </html>
 

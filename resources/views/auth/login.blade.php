@@ -17,11 +17,13 @@
                 <!-- Section Brand (Logo + Nom) -->
                 <div class="brand-section">
                     <img src="{{ asset('logo.webp') }}" alt="Admin logo" class="logo">
-                    <span class="company-name">Administration</span>
+                    <span class="company-name">Cokitana</span>
                 </div>
 
-                <h1>Connexion Administrateur</h1>
-                <p class="subtitle">Accédez au panneau d'administration</p>
+                <h1>Connexion à votre espace</h1>
+                <p class="subtitle">Accédez à votre environnement professionnel
+
+</p>
 
                 <!-- Barre de progression -->
                 <div class="progress-bar">
@@ -56,7 +58,6 @@
                                    placeholder="admin@exemple.com" 
                                    value="{{ old('email') }}" 
                                    required>
-                            <div class="input-icon">✉️</div>
                         </div>
                         @if($errors->has('email'))
                             <div class="field-error">{{ $errors->first('email') }}</div>
@@ -152,18 +153,6 @@
             </div>
         </div>
     </div>
-
-    {{-- Debug mode --}}
-    @if(config('app.debug') && $errors->any())
-        <div style="margin-top: 20px; padding: 10px; background: #f5f5f5; border: 1px solid #ddd; font-family: monospace; font-size: 12px;">
-            <strong>Debug - Toutes les erreurs :</strong>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
 
     <script src="{{ asset('js/admin-login.js') }}"></script>
 </body>

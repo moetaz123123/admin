@@ -571,14 +571,18 @@ function toggleProjects(tenantId) {
         const icon = document.getElementById('icon-' + tenantId);
         const tenantRow = document.querySelector(`[data-tenant-id="${tenantId}"]`);
         
-        if (projectsSection && tenantRow) {
-            if (projectsSection.classList.contains('show')) {
+        if (projectsSection && tenantRow && icon) {
+            const isCurrentlyExpanded = projectsSection.classList.contains('show');
+            
+            if (isCurrentlyExpanded) {
+                // Fermer la section
                 projectsSection.classList.remove('show');
-                if (icon) icon.classList.remove('rotated');
+                icon.classList.remove('rotated');
                 tenantRow.classList.remove('expanded');
             } else {
+                // Ouvrir la section
                 projectsSection.classList.add('show');
-                if (icon) icon.classList.add('rotated');
+                icon.classList.add('rotated');
                 tenantRow.classList.add('expanded');
                 
                 // Forcer le scroll horizontal après expansion
@@ -795,6 +799,78 @@ window.addEventListener('resize', function() {
 
 // Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', function() {
+  // Inline renew: enable save on date change
+  document.querySelectorAll('.inline-date-input').forEach(function(input) {
+    input.addEventListener('change', function() {
+      var projectId = this.getAttribute('data-project-id');
+      var original = this.getAttribute('data-original');
+      var createdAt = this.getAttribute('data-created-at');
+      var saveBtn = document.getElementById('inline-save-' + projectId);
+      if (!saveBtn) return;
+      
+      // Validation de la date par rapport à la date de création
+      var selectedDate = new Date(this.value);
+      var projectCreatedDate = new Date(createdAt);
+      projectCreatedDate.setHours(0, 0, 0, 0); // Reset time to start of day
+      
+      // Vérifier si la date est valide et >= date de création
+      var isValidDate = this.value && selectedDate >= projectCreatedDate;
+      
+      // Activer le bouton seulement si la date a changé ET est valide
+      saveBtn.disabled = (this.value === original) || !isValidDate;
+      
+      // Ajouter/supprimer une classe pour indiquer l'état de validation
+      if (this.value && !isValidDate) {
+        this.classList.add('is-invalid');
+        this.title = 'La date doit être égale ou supérieure à la date de création du projet (' + createdAt + ')';
+      } else {
+        this.classList.remove('is-invalid');
+        this.title = '';
+      }
+    });
+  });
+
+  // Inline renew: submit to renew route
+
+// Inline renew: submit to renew route avec effet spinner
+ document.querySelectorAll('.btn-save-inline').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      var projectId = this.id.replace('inline-save-', '');
+      var dateInput = document.getElementById('inline-date-' + projectId);
+      
+      if (!dateInput || !dateInput.value) return;
+      // Effet visuel du spinner (comme email inline)
+              var originalButtonContent = this.innerHTML;
+              this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+              this.disabled = true;
+              this.classList.add('saving');
+
+      // Build a temporary form to POST to renew route (same as modal renew)
+      var form = document.createElement('form');
+      form.method = 'POST';
+      form.action = (this.getAttribute('data-renew-route')) || ('/admin/project/' + projectId + '/renew');
+
+      var csrf = document.querySelector('meta[name="csrf-token"]');
+      if (csrf) {
+        var tokenInput = document.createElement('input');
+        tokenInput.type = 'hidden';
+        tokenInput.name = '_token';
+        tokenInput.value = csrf.getAttribute('content');
+        form.appendChild(tokenInput);
+      }
+
+      var dateField = document.createElement('input');
+      dateField.type = 'hidden';
+      dateField.name = 'subscription_expire_at';
+      dateField.value = dateInput.value;
+      form.appendChild(dateField);
+
+      document.body.appendChild(form);
+      form.submit();
+    });
+  });
+    // ICI COMMENCE LA SAUVEGARDE (création du form et submit)
     // Sauvegarder toutes les lignes ET cartes au chargement
     allTenantRows = Array.from(document.querySelectorAll('.tenant-row'));
     allTenantCards = Array.from(document.querySelectorAll('.tenant-card')); // NOUVEAU
@@ -830,12 +906,30 @@ document.addEventListener('DOMContentLoaded', function() {
             // Mettre à jour le formulaire du modal
             document.getElementById('tenant_name').value = tenantName;
             document.getElementById('project_name').value = projectName;
-            document.getElementById('current_expiration').value = currentExpiration || 'Non définie';
+            
+            // Convertir le format de la date d'expiration actuelle de YYYY-MM-DD vers DD-MM-YYYY
+            let formattedCurrentExpiration = 'Non définie';
+            if (currentExpiration) {
+                const date = new Date(currentExpiration);
+                if (!isNaN(date.getTime())) {
+                    const day = String(date.getDate()).padStart(2, '0');
+                    const month = String(date.getMonth() + 1).padStart(2, '0');
+                    const year = date.getFullYear();
+                    formattedCurrentExpiration = `${day}-${month}-${year}`;
+                }
+            }
+            document.getElementById('current_expiration').value = formattedCurrentExpiration;
 
-            // Définir la date minimale à demain
-            const tomorrow = new Date();
-            tomorrow.setDate(tomorrow.getDate() + 1);
-            document.getElementById('subscription_expire_at').min = tomorrow.toISOString().split('T')[0];
+            // Définir la date minimale à la date de création du projet
+            // Récupérer la date de création depuis l'attribut du bouton
+            const createdAtAttr = this.getAttribute('data-created-at');
+            let minDate = new Date().toISOString().split('T')[0]; // Fallback à aujourd'hui
+            
+            if (createdAtAttr) {
+                minDate = createdAtAttr;
+            }
+            
+            document.getElementById('subscription_expire_at').min = minDate;
 
             // Pré-remplir avec +1 mois si possible
             if (currentExpiration) {
@@ -849,10 +943,74 @@ document.addEventListener('DOMContentLoaded', function() {
                 document.getElementById('subscription_expire_at').value = nextMonth.toISOString().split('T')[0];
             }
 
-            // Mettre à jour l'action du formulaire
-            document.getElementById('subscriptionForm').action = routeUrl;
+            // Mettre à jour l'action du formulaire et stocker le projectId
+            const form = document.getElementById('subscriptionForm');
+            form.action = routeUrl;
+            form.setAttribute('data-project-id', projectId);
         });
     });
+
+    // Afficher l'overlay lors de la soumission du formulaire de renouvellement
+    const subscriptionForm = document.getElementById('subscriptionForm');
+    if (subscriptionForm) {
+        subscriptionForm.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const overlay = document.getElementById('loadingOverlay');
+            const tenant = document.getElementById('tenant_name')?.value || '';
+            const project = document.getElementById('project_name')?.value || '';
+            const newDateRaw = document.getElementById('subscription_expire_at')?.value || '';
+            const [y, m, d] = newDateRaw.split('-');
+            const newDateFr = (y && m && d) ? `${d}/${m}/${y}` : newDateRaw;
+
+            // Validation côté client de la date par rapport à la date de création
+            if (newDateRaw) {
+                const selectedDate = new Date(newDateRaw);
+                
+                // Récupérer la date de création du projet depuis le formulaire
+                const projectId = this.getAttribute('data-project-id');
+                const modalButton = document.querySelector(`[data-project-id="${projectId}"].subscription-btn-project`);
+                let projectCreatedDate = new Date();
+                
+                if (modalButton) {
+                    const createdAtAttr = modalButton.getAttribute('data-created-at');
+                    if (createdAtAttr) {
+                        projectCreatedDate = new Date(createdAtAttr);
+                    }
+                }
+                projectCreatedDate.setHours(0, 0, 0, 0);
+                
+                if (selectedDate < projectCreatedDate) {
+                    e.preventDefault();
+                    alert('La date d\'expiration doit être égale ou supérieure à la date de création du projet (' + 
+                          projectCreatedDate.toLocaleDateString('fr-FR') + ').');
+                    return;
+                }
+            }
+
+            const ok = confirm(`Confirmer le renouvellement de l'abonnement du projet "${project}" (tenant "${tenant}") jusqu'au ${newDateFr} ?`);
+            if (!ok) {
+                e.preventDefault();
+                if (overlay) overlay.style.display = 'none';
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-save me-1"></i>Renouveler';
+                }
+                return;
+            }
+
+            if (overlay) {
+                const title = document.getElementById('loadingTitle');
+                const subtitle = document.getElementById('loadingSubtitle');
+                if (title) title.textContent = 'Renouvellement en cours...';
+                if (subtitle) subtitle.textContent = "Nous mettons à jour l'abonnement. Merci de patienter.";
+                overlay.style.display = 'block';
+            }
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>En cours...';
+            }
+        });
+    }
 
     // Validation et aperçu en temps réel pour le drawer
     const nomProjetInput = document.getElementById('drawer_nom_projet');
@@ -902,6 +1060,23 @@ document.addEventListener('DOMContentLoaded', function() {
                 e.preventDefault();
                 return;
             }
+
+            // Afficher l'overlay avec message de création
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                const title = document.getElementById('loadingTitle');
+                const subtitle = document.getElementById('loadingSubtitle');
+                if (title) title.textContent = 'Création du projet en cours...';
+                if (subtitle) subtitle.textContent = 'Nous préparons le nouveau projet. Merci de patienter.';
+                overlay.style.display = 'block';
+            }
+
+            // Désactiver le bouton submit et afficher un spinner
+            const submitBtn = this.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Création...';
+            }
         });
     }
 
@@ -918,6 +1093,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 return;
             }
             if (loadingOverlay) {
+                const title = document.getElementById('loadingTitle');
+                const subtitle = document.getElementById('loadingSubtitle');
+                if (title) title.textContent = 'Mise à jour en cours...';
+                if (subtitle) subtitle.textContent = "Veuillez patienter pendant l'exécution de la mise à jour.";
                 loadingOverlay.style.display = 'block';
             }
             btn.disabled = true;
@@ -1513,3 +1692,900 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialiser la nouvelle recherche après un délai pour s'assurer que tout est chargé
     setTimeout(initializeNewSearch, 100);
 });
+
+// Fonction de confirmation pour la suppression d'un tenant
+// Fonction de confirmation pour la suppression d'un tenant
+
+// Fonction de confirmation pour la suppression d'un tenant - VERSION CORRIGÉE
+
+// Fonction de confirmation pour la suppression d'un tenant - VERSION CORRIGÉE AVEC TOAST
+
+
+
+// Fonction de confirmation pour la suppression d'un tenant - VERSION CORRIGÉE AVEC TOAST
+
+// Fonction de confirmation pour la suppression d'un tenant - VERSION CORRIGÉE AVEC TOAST
+
+
+
+
+function confirmDeleteTenant(tenantId, tenantName, projectsCount) {
+    // Empêcher la propagation de l'événement
+    event.stopPropagation();
+    
+    // Confirmation simplifiée
+    const userConfirmed = confirm(`Supprimer le tenant "${tenantName}" et ses ${projectsCount} projet${projectsCount > 1 ? 's' : ''} ?`);
+    
+    if (userConfirmed) {
+        // Afficher overlay avec message de suppression
+        const overlay = document.getElementById('loadingOverlay');
+        if (overlay) {
+            const title = document.getElementById('loadingTitle');
+            const subtitle = document.getElementById('loadingSubtitle');
+            if (title) title.textContent = 'Suppression en cours...';
+            if (subtitle) subtitle.textContent = 'Suppression du tenant et de tous ses projets. Merci de patienter.';
+            overlay.style.display = 'block';
+        }
+
+        // Construire l'URL de manière robuste
+        const currentPath = window.location.pathname;
+        const baseUrl = window.location.origin + currentPath.substring(0, currentPath.lastIndexOf('/'));
+        const deleteUrl = `${baseUrl}/tenant/${tenantId}/delete`;
+        
+        console.log('URL de suppression:', deleteUrl);
+
+        // Récupérer le token CSRF de manière fiable
+        let csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        
+        if (!csrfToken) {
+            csrfToken = document.querySelector('input[name="_token"]')?.value;
+        }
+        
+        if (!csrfToken) {
+            const forms = document.querySelectorAll('form');
+            for (let form of forms) {
+                const tokenInput = form.querySelector('input[name="_token"]');
+                if (tokenInput) {
+                    csrfToken = tokenInput.value;
+                    break;
+                }
+            }
+        }
+        
+        if (!csrfToken) {
+            console.error('Token CSRF non trouvé');
+            showToast('Erreur: Token de sécurité non trouvé. Veuillez recharger la page.', 'error');
+            if (overlay) overlay.style.display = 'none';
+            return;
+        }
+
+        console.log('Token CSRF trouvé:', csrfToken.substring(0, 10) + '...');
+
+        // Utiliser FormData pour envoyer les données
+        const formData = new FormData();
+        formData.append('_token', csrfToken);
+        formData.append('_method', 'DELETE');
+
+        // Utiliser fetch avec gestion d'erreur améliorée
+        fetch(deleteUrl, {
+            method: 'POST', // Important: utiliser POST avec _method=DELETE
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            },
+            body: formData
+        })
+        .then(response => {
+            console.log('Statut de la réponse:', response.status);
+            console.log('URL finale:', response.url);
+            
+            // Vérifier si c'est une redirection
+            if (response.redirected) {
+                console.log('Redirection détectée vers:', response.url);
+                
+                // Sauvegarder UNIQUEMENT dans sessionStorage, AUCUN affichage immédiat
+                sessionStorage.setItem('pendingToast', JSON.stringify({
+                    message: `Tenant "${tenantName}" supprimé avec succès !`,
+                    type: 'success',
+                    timestamp: Date.now()
+                }));
+                
+                // Garder l'overlay visible et rediriger immédiatement
+                window.location.href = response.url;
+                return;
+            }
+            
+            // Vérifier le statut de la réponse
+            if (!response.ok) {
+                console.error(`Erreur HTTP ${response.status}: ${response.statusText}`);
+                
+                let errorMessage = 'Erreur lors de la suppression: ';
+                switch(response.status) {
+                    case 404:
+                        errorMessage += 'Route ou tenant non trouvé.';
+                        break;
+                    case 405:
+                        errorMessage += 'Méthode HTTP non autorisée. Vérifiez la configuration des routes.';
+                        break;
+                    case 403:
+                        errorMessage += 'Accès interdit. Vérifiez vos permissions.';
+                        break;
+                    case 419:
+                        errorMessage += 'Token CSRF expiré. Veuillez recharger la page.';
+                        break;
+                    case 500:
+                        errorMessage += 'Erreur serveur. Consultez les logs Laravel.';
+                        break;
+                    default:
+                        errorMessage += `Erreur HTTP ${response.status}`;
+                }
+                throw new Error(errorMessage);
+            }
+            
+            // Essayer de parser la réponse JSON
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                return response.json();
+            } else {
+                // Si ce n'est pas du JSON, c'est probablement une redirection HTML
+                console.log('Réponse non-JSON reçue, probablement une redirection HTML');
+                
+                // Sauvegarder UNIQUEMENT dans sessionStorage, AUCUN affichage immédiat
+                sessionStorage.setItem('pendingToast', JSON.stringify({
+                    message: `Tenant "${tenantName}" supprimé avec succès !`,
+                    type: 'success',
+                    timestamp: Date.now()
+                }));
+                
+                // Garder l'overlay visible et recharger immédiatement
+                window.location.reload();
+                return null;
+            }
+        })
+        .then(data => {
+            if (data) {
+                console.log('Réponse de suppression:', data);
+                
+                if (data.success) {
+                    // Sauvegarder UNIQUEMENT dans sessionStorage, AUCUN affichage immédiat
+                    sessionStorage.setItem('pendingToast', JSON.stringify({
+                        message: `Succès: ${data.message}`,
+                        type: 'success',
+                        timestamp: Date.now()
+                    }));
+                    
+                    // Garder l'overlay visible et recharger immédiatement
+                    window.location.reload();
+                } else {
+                    // Cacher l'overlay seulement en cas d'erreur
+                    if (overlay) overlay.style.display = 'none';
+                    showToast(`Erreur: ${data.error || data.message || 'Erreur inconnue'}`, 'error');
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Erreur lors de la suppression:', error);
+            
+            // Cacher l'overlay seulement en cas d'erreur
+            if (overlay) overlay.style.display = 'none';
+            
+            showToast(error.message || 'Une erreur inattendue s\'est produite', 'error');
+        });
+    }
+}
+// Fonction de confirmation pour la mise à jour de tous les projets d'un tenant - VERSION CORRIGÉE
+// Fonction de confirmation pour la mise à jour de tous les projets d'un tenant - VERSION CORRIGÉE
+function confirmUpdateAll(tenantId, tenantName, projectsCount) {
+    // Empêcher la propagation de l'événement
+    event.stopPropagation();
+    
+    const message = `Êtes-vous sûr de vouloir mettre à jour tous les projets du tenant "${tenantName}" ?\n\n` +
+                   `Cette action mettra à jour :\n` +
+                   `• ${projectsCount} projet${projectsCount > 1 ? 's' : ''} du tenant "${tenantName}"\n` +
+                   `• Chaque projet sera mis à jour avec la dernière version depuis Git\n` +
+                   `• Les données utilisateur seront préservées\n\n` +
+                   `⏱️  Cette opération peut prendre plusieurs minutes.`;
+    
+    if (confirm(message)) {
+        // Afficher overlay avec message de mise à jour
+        const overlay = document.getElementById('loadingOverlay');
+        if (overlay) {
+            const title = document.getElementById('loadingTitle');
+            const subtitle = document.getElementById('loadingSubtitle');
+            if (title) title.textContent = 'Mise à jour en cours...';
+            if (subtitle) subtitle.textContent = `Mise à jour de ${projectsCount} projet${projectsCount > 1 ? 's' : ''} pour le tenant "${tenantName}". Merci de patienter.`;
+            overlay.style.display = 'block';
+        }
+        
+        // CORRECTION: Utiliser l'URL de base actuelle de manière plus fiable
+        const baseUrl = window.location.origin + window.location.pathname.split('/').slice(0, -1).join('/');
+        const updateUrl = `${baseUrl}/update-all/${tenantId}`;
+        
+        console.log('Envoi de la requête update-all:', {
+            tenantId: tenantId,
+            baseUrl: baseUrl,
+            fullUrl: updateUrl,
+            method: 'POST'
+        });
+        
+        // Récupérer le token CSRF de manière plus robuste
+        let csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        if (!csrfToken) {
+            csrfToken = document.querySelector('input[name="_token"]')?.value;
+        }
+        if (!csrfToken) {
+            // Essayer de trouver le token dans un formulaire existant
+            const existingForm = document.querySelector('form input[name="_token"]');
+            if (existingForm) {
+                csrfToken = existingForm.value;
+            }
+        }
+        
+        if (!csrfToken) {
+            console.error('Token CSRF non trouvé');
+            alert('Erreur: Token de sécurité non trouvé. Veuillez recharger la page.');
+            if (overlay) overlay.style.display = 'none';
+            return;
+        }
+        
+        // Créer un FormData pour envoyer les données
+        const formData = new FormData();
+        formData.append('_token', csrfToken);
+        
+        // Utiliser fetch avec une gestion d'erreur améliorée
+        fetch(updateUrl, {
+            method: 'POST',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json'
+            },
+            body: formData
+        })
+        .then(response => {
+            console.log('Response status:', response.status);
+            console.log('Response URL:', response.url);
+            
+            // Si c'est une redirection (3xx), suivre la redirection
+            if (response.redirected) {
+                console.log('Redirection détectée vers:', response.url);
+                window.location.href = response.url;
+                return;
+            }
+            
+            // Vérifier le status
+            if (!response.ok) {
+                console.error(`Erreur HTTP ${response.status}: ${response.statusText}`);
+                throw new Error(`Erreur ${response.status}: ${response.statusText}`);
+            }
+            
+            // Essayer de parser en JSON
+            const contentType = response.headers.get('content-type');
+            if (contentType && contentType.includes('application/json')) {
+                return response.json();
+            } else {
+                // Si ce n'est pas du JSON, c'est peut-être une page HTML de succès
+                console.log('Réponse non-JSON reçue, probablement une redirection HTML');
+                window.location.reload();
+                return null;
+            }
+        })
+        .then(data => {
+            // Masquer l'overlay
+            if (overlay) overlay.style.display = 'none';
+            
+            if (data) {
+                console.log('Réponse update-all:', data);
+                if (data.success) {
+                    alert('Succès: ' + data.message);
+                    // Recharger la page pour voir les changements
+                    window.location.reload();
+                } else {
+                    alert('Erreur: ' + (data.error || data.message || 'Erreur inconnue'));
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Erreur update-all:', error);
+            
+            // Masquer l'overlay
+            if (overlay) overlay.style.display = 'none';
+            
+            // Message d'erreur plus informatif
+            let errorMessage = 'Erreur lors de la mise à jour: ';
+            if (error.message.includes('404')) {
+                errorMessage += 'Route non trouvée. Vérifiez que la route update-all existe dans votre application Laravel.';
+            } else if (error.message.includes('403')) {
+                errorMessage += 'Accès interdit. Vérifiez vos permissions.';
+            } else if (error.message.includes('500')) {
+                errorMessage += 'Erreur serveur. Consultez les logs Laravel pour plus de détails.';
+            } else {
+                errorMessage += error.message;
+            }
+            
+            alert(errorMessage);
+        });
+    }
+}
+
+// ===== GESTION DE LA COLONNE STICKY AVEC ANIMATION =====
+document.addEventListener('DOMContentLoaded', function() {
+    const tableContainer = document.querySelector('.table-container');
+    const projectTableContainer = document.querySelector('.project-table-wrapper');
+    
+    if (!tableContainer && !projectTableContainer) return;
+    
+    let scrollTimeout;
+    let isScrolling = false;
+    let lastScrollTop = 0;
+    let scrollDirection = 'none';
+    
+    // Fonction pour détecter la direction du scroll
+    function getScrollDirection(currentScrollTop) {
+        if (currentScrollTop > lastScrollTop) {
+            return 'down';
+        } else if (currentScrollTop < lastScrollTop) {
+            return 'up';
+        }
+        return 'none';
+    }
+    
+    // Fonction pour gérer le scroll avec direction
+    function handleScroll(event) {
+        const currentScrollTop = event.target.scrollTop || window.pageYOffset;
+        scrollDirection = getScrollDirection(currentScrollTop);
+        lastScrollTop = currentScrollTop;
+        
+        if (!isScrolling) {
+            isScrolling = true;
+            
+            // Ajouter la classe scrolled pour déclencher l'animation
+            if (tableContainer) {
+                tableContainer.classList.add('scrolled');
+            }
+            if (projectTableContainer) {
+                projectTableContainer.classList.add('scrolled');
+            }
+        }
+        
+        // Clear le timeout précédent
+        clearTimeout(scrollTimeout);
+        
+        // Définir un timeout pour retirer la classe scrolled
+        scrollTimeout = setTimeout(() => {
+            isScrolling = false;
+            
+            // Retirer la classe scrolled seulement si on n'est pas en train de scroller
+            if (!isScrolling) {
+                if (tableContainer) {
+                    tableContainer.classList.remove('scrolled');
+                }
+                if (projectTableContainer) {
+                    projectTableContainer.classList.remove('scrolled');
+                }
+            }
+        }, 2000); // 2 secondes après la fin du scroll
+    }
+    
+    // Fonction pour gérer le scroll de la fenêtre
+    function handleWindowScroll() {
+        const currentScrollTop = window.pageYOffset;
+        scrollDirection = getScrollDirection(currentScrollTop);
+        lastScrollTop = currentScrollTop;
+        
+        if (!isScrolling) {
+            isScrolling = true;
+            
+            if (tableContainer) {
+                tableContainer.classList.add('scrolled');
+            }
+            if (projectTableContainer) {
+                projectTableContainer.classList.add('scrolled');
+            }
+        }
+        
+        clearTimeout(scrollTimeout);
+        
+        scrollTimeout = setTimeout(() => {
+            isScrolling = false;
+            
+            if (!isScrolling) {
+                if (tableContainer) {
+                    tableContainer.classList.remove('scrolled');
+                }
+                if (projectTableContainer) {
+                    projectTableContainer.classList.remove('scrolled');
+                }
+            }
+        }, 2000);
+    }
+    
+    // Écouter le scroll sur le container principal
+    if (tableContainer) {
+        tableContainer.addEventListener('scroll', handleScroll, { passive: true });
+    }
+    
+    // Écouter le scroll sur le container des projets
+    if (projectTableContainer) {
+        projectTableContainer.addEventListener('scroll', handleScroll, { passive: true });
+    }
+    
+    // Écouter le scroll sur la fenêtre pour les cas où le scroll se fait sur la page entière
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+    
+    // Gestion du survol pour révéler la colonne sticky
+    function handleMouseEnter() {
+        // Retirer immédiatement la classe scrolled au survol
+        if (tableContainer) {
+            tableContainer.classList.remove('scrolled');
+        }
+        if (projectTableContainer) {
+            projectTableContainer.classList.remove('scrolled');
+        }
+        
+        // Clear le timeout pour éviter que la colonne se cache à nouveau
+        clearTimeout(scrollTimeout);
+    }
+    
+    // Gestion du clic pour révéler temporairement la colonne sticky
+    function handleClick() {
+        if (tableContainer && tableContainer.classList.contains('scrolled')) {
+            tableContainer.classList.remove('scrolled');
+            // Empêcher que la colonne se cache à nouveau pendant 3 secondes
+            setTimeout(() => {
+                if (tableContainer) {
+                    tableContainer.classList.add('scrolled');
+                }
+            }, 3000);
+        }
+        
+        if (projectTableContainer && projectTableContainer.classList.contains('scrolled')) {
+            projectTableContainer.classList.remove('scrolled');
+            setTimeout(() => {
+                if (projectTableContainer) {
+                    projectTableContainer.classList.add('scrolled');
+                }
+            }, 3000);
+        }
+    }
+    
+    // Ajouter les événements de survol et de clic
+    if (tableContainer) {
+        tableContainer.addEventListener('mouseenter', handleMouseEnter);
+        tableContainer.addEventListener('click', handleClick);
+    }
+    if (projectTableContainer) {
+        projectTableContainer.addEventListener('mouseenter', handleMouseEnter);
+        projectTableContainer.addEventListener('click', handleClick);
+    }
+    
+    // Gestion du redimensionnement de la fenêtre
+    function handleResize() {
+        // Si l'écran est suffisamment large, retirer la classe scrolled
+        if (window.innerWidth > 1024) {
+            if (tableContainer) {
+                tableContainer.classList.remove('scrolled');
+            }
+            if (projectTableContainer) {
+                projectTableContainer.classList.remove('scrolled');
+            }
+        }
+    }
+    
+    window.addEventListener('resize', handleResize);
+    
+    // Initialisation : vérifier la taille de l'écran au chargement
+    handleResize();
+});
+
+// Fonction pour afficher/masquer le bouton clear
+function toggleClearButton() {
+    const input = document.getElementById('tenantFilter');
+    const clearButton = document.getElementById('clearButton');
+    
+    if (input.value.length > 0) {
+        clearButton.classList.add('show');
+    } else {
+        clearButton.classList.remove('show');
+    }
+}
+
+// Modifier la fonction clearFilter existante
+function clearFilter() {
+    const input = document.getElementById('tenantFilter');
+    const clearButton = document.getElementById('clearButton');
+    const results = document.getElementById('filterResults');
+    
+    input.value = '';
+    clearButton.classList.remove('show');
+    
+    // Réinitialiser l'affichage
+    filterTenants();
+    
+    // Remettre le focus sur l'input
+    input.focus();
+}
+
+// ===============================
+// EMAIL INLINE EDITING SYSTEM - VERSION SIMPLE ET EFFICACE
+// ===============================
+
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Initialisation du système d\'édition email inline');
+    initEmailInlineEditing();
+});
+
+function initEmailInlineEditing() {
+    // Récupérer tous les containers d'email inline
+    const emailContainers = document.querySelectorAll('.inline-email-container');
+    
+    console.log(`Trouvé ${emailContainers.length} containers d'email`);
+    
+    emailContainers.forEach((container, index) => {
+        const input = container.querySelector('.inline-email-input');
+        const saveBtn = container.querySelector('.btn-save-email-inline');
+        
+        if (!input || !saveBtn) {
+            console.warn(`Container ${index}: input ou bouton manquant`, { input: !!input, button: !!saveBtn });
+            return;
+        }
+        
+        const tenantId = input.dataset.tenantId;
+        const originalEmail = input.dataset.original || '';
+        
+        console.log(`Initialisation container ${index} - tenant ${tenantId}`);
+        
+        // Gestion des changements sur l'input
+        input.addEventListener('input', function() {
+            const newEmail = this.value.trim();
+            const isChanged = newEmail !== originalEmail;
+            const isValid = isValidEmail(newEmail);
+            
+            // Mettre à jour les classes CSS
+            this.classList.toggle('changed', isChanged && isValid);
+            this.classList.toggle('invalid', !isValid && newEmail !== '');
+            
+            // Activer/désactiver le bouton
+            saveBtn.disabled = !isChanged || !isValid || newEmail === '';
+        });
+        
+        // Sauvegarder avec Enter
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !saveBtn.disabled) {
+                e.preventDefault();
+                saveEmailInline(tenantId, input, saveBtn, originalEmail);
+            }
+        });
+        
+        // Annuler avec Escape
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                this.value = originalEmail;
+                this.classList.remove('changed', 'invalid');
+                saveBtn.disabled = true;
+            }
+        });
+        
+        // Gestionnaire du bouton de sauvegarde
+        saveBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            if (this.disabled || this.classList.contains('saving')) {
+                console.log('Bouton désactivé ou en cours de sauvegarde');
+                return;
+            }
+            
+            console.log(`Clic sur bouton sauvegarde - tenant ${tenantId}`);
+            saveEmailInline(tenantId, input, saveBtn, originalEmail);
+        });
+    });
+}
+
+function isValidEmail(email) {
+    if (!email) return false;
+    const emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+    return emailRegex.test(email);
+}
+
+function saveEmailInline(tenantId, input, saveBtn, originalEmail) {
+    const newEmail = input.value.trim();
+    
+    console.log(`Tentative de sauvegarde:`, {
+        tenantId,
+        originalEmail,
+        newEmail,
+        disabled: saveBtn.disabled,
+        saving: saveBtn.classList.contains('saving')
+    });
+    
+    // Validations
+    if (saveBtn.disabled || saveBtn.classList.contains('saving')) {
+        console.log('Bouton désactivé, abandon');
+        return;
+    }
+    
+    if (!isValidEmail(newEmail)) {
+        showToast('Email invalide', 'error');
+        return;
+    }
+    
+    if (newEmail === originalEmail) {
+        showToast('Aucun changement détecté', 'warning');
+        return;
+    }
+    
+    // État de chargement
+    const originalButtonContent = saveBtn.innerHTML;
+    saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    saveBtn.disabled = true;
+    saveBtn.classList.add('saving');
+    input.disabled = true;
+    
+    // Token CSRF
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    if (!csrfToken) {
+        console.error('Token CSRF manquant');
+        showToast('Erreur de sécurité: token manquant', 'error');
+        resetButton(saveBtn, input, originalButtonContent, originalEmail);
+        return;
+    }
+    
+    // URL de la requête
+    const updateUrl = `/admin/tenant/${tenantId}/update-email`;
+    console.log(`Envoi requête vers: ${updateUrl}`);
+    
+    // Requête AJAX
+    fetch(updateUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrfToken,
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({ email: newEmail })
+    })
+    .then(async response => {
+        console.log(`Réponse reçue: ${response.status}`);
+        
+        // Récupérer le contenu de la réponse (même en cas d'erreur)
+        const responseText = await response.text();
+        console.log('Contenu de la réponse:', responseText);
+        
+        let responseData = null;
+        try {
+            responseData = JSON.parse(responseText);
+        } catch (e) {
+            console.log('Réponse non-JSON:', responseText);
+            responseData = { message: responseText || 'Erreur inconnue' };
+        }
+        
+        if (!response.ok) {
+            // Extraire le message d'erreur spécifique du serveur
+            let errorMessage = 'Erreur inconnue';
+            
+            if (responseData) {
+                if (responseData.message) {
+                    errorMessage = responseData.message;
+                } else if (responseData.error) {
+                    errorMessage = responseData.error;
+                } else if (responseData.errors) {
+                    // Gestion des erreurs de validation Laravel
+                    if (responseData.errors.email) {
+                        errorMessage = Array.isArray(responseData.errors.email) 
+                            ? responseData.errors.email[0] 
+                            : responseData.errors.email;
+                    } else {
+                        errorMessage = 'Erreur de validation';
+                    }
+                }
+            }
+            
+            // Messages d'erreur personnalisés selon le code de statut
+            if (response.status === 422) {
+                if (errorMessage === 'Erreur inconnue') {
+                    errorMessage = 'Email invalide ou déjà utilisé';
+                }
+            } else if (response.status === 404) {
+                errorMessage = 'Tenant non trouvé';
+            } else if (response.status === 403) {
+                errorMessage = 'Accès non autorisé';
+            } else if (response.status === 500) {
+                errorMessage = 'Erreur du serveur';
+            }
+            
+            throw new Error(errorMessage);
+        }
+        
+        return responseData || { success: true, message: 'Email mis à jour' };
+    })
+    .then(data => {
+        console.log('Succès:', data);
+        
+        // Mise à jour réussie
+        input.dataset.original = newEmail;
+        input.classList.remove('changed', 'invalid');
+        
+        // Mettre à jour TOUS les inputs de ce tenant
+        updateAllEmailInputsForTenant(tenantId, newEmail);
+        
+        // Animation de succès
+        saveBtn.classList.remove('saving');
+        saveBtn.classList.add('success');
+        saveBtn.innerHTML = '<i class="fas fa-check"></i>';
+        
+        // Réinitialisation après délai
+        setTimeout(() => {
+            saveBtn.classList.remove('success');
+            saveBtn.innerHTML = originalButtonContent;
+            saveBtn.disabled = true; // Désactivé car pas de changement
+            input.disabled = false;
+        }, 1500);
+        
+        showToast('Email mis à jour avec succès', 'success');
+    })
+    .catch(error => {
+        console.error('Erreur:', error);
+        resetButton(saveBtn, input, originalButtonContent, originalEmail);
+        showToast('Erreur lors de la mise à jour: ' + error.message, 'error');
+    });
+}
+
+function updateAllEmailInputsForTenant(tenantId, newEmail) {
+    // Mettre à jour tous les inputs de ce tenant (desktop et mobile)
+    const allInputs = document.querySelectorAll(`[data-tenant-id="${tenantId}"].inline-email-input`);
+    const allButtons = document.querySelectorAll(`.inline-email-container [data-tenant-id="${tenantId}"] + .btn-save-email-inline`);
+    
+    console.log(`Mise à jour de ${allInputs.length} inputs pour tenant ${tenantId}`);
+    
+    allInputs.forEach(input => {
+        input.value = newEmail;
+        input.dataset.original = newEmail;
+        input.classList.remove('changed', 'invalid');
+    });
+    
+    // Chercher les boutons dans les mêmes containers
+    document.querySelectorAll('.inline-email-container').forEach(container => {
+        const input = container.querySelector(`[data-tenant-id="${tenantId}"]`);
+        const button = container.querySelector('.btn-save-email-inline');
+        if (input && button) {
+            button.disabled = true;
+        }
+    });
+}
+
+function resetButton(saveBtn, input, originalContent, originalEmail) {
+    saveBtn.classList.remove('saving', 'success');
+    saveBtn.innerHTML = originalContent;
+    saveBtn.disabled = true;
+    input.disabled = false;
+    input.value = originalEmail;
+    input.classList.remove('changed', 'invalid');
+}
+
+// Système de toast simplifié
+let toastCounter = 0;
+
+function showToast(message, type = 'info') {
+    console.log(`[TOAST] ${type}: ${message}`);
+    
+    const toastId = `toast-${++toastCounter}`;
+    const colors = {
+        success: '#28a745',
+        error: '#dc3545', 
+        warning: '#ffc107',
+        info: '#17a2b8'
+    };
+    
+    const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-times-circle',
+        warning: 'fa-exclamation-triangle',
+        info: 'fa-info-circle'
+    };
+    
+    // Créer le container si nécessaire
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.className = 'toast-container';
+        container.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1060;
+            max-width: 350px;
+        `;
+        document.body.appendChild(container);
+    }
+    
+    // Créer le toast
+    const toast = document.createElement('div');
+    toast.id = toastId;
+    toast.className = 'toast-message';
+    toast.innerHTML = `
+        <div style="
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-bottom: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid ${colors[type]};
+            animation: slideInRight 0.3s ease;
+        ">
+            <i class="fas ${icons[type]}" style="color: ${colors[type]}; margin-right: 8px;"></i>
+            <span style="flex: 1;">${message}</span>
+            <button onclick="document.getElementById('${toastId}').remove()" style="
+                background: none;
+                border: none;
+                cursor: pointer;
+                margin-left: 8px;
+                padding: 2px;
+            ">
+                <i class="fas fa-times" style="color: #999;"></i>
+            </button>
+        </div>
+    `;
+    
+    // Ajouter les animations CSS si nécessaire
+    if (!document.querySelector('#toast-styles')) {
+        const style = document.createElement('style');
+        style.id = 'toast-styles';
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            .btn-save-email-inline.saving { opacity: 0.6; }
+            .btn-save-email-inline.success { background-color: #28a745 !important; }
+            .inline-email-input.changed { border-color: #007bff; }
+            .inline-email-input.invalid { border-color: #dc3545; }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    container.appendChild(toast);
+    
+    // Auto-suppression après 4 secondes
+    setTimeout(() => {
+        if (toast.parentElement) {
+            toast.style.animation = 'slideInRight 0.3s ease reverse';
+            setTimeout(() => toast.remove(), 300);
+        }
+    }, 4000);
+}
+function confirmDeleteProjectWithOverlay(event, projectId, projectName, tenantName) {
+    event.preventDefault();
+    
+    const confirmMessage = `Êtes-vous sûr de vouloir supprimer le projet "${projectName}" du tenant "${tenantName}" ?\n\nCette action est irréversible.`;
+    
+    if (!confirm(confirmMessage)) {
+        return false;
+    }
+    
+    // Afficher l'overlay
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    if (loadingOverlay) {
+        const title = document.getElementById('loadingTitle');
+        const subtitle = document.getElementById('loadingSubtitle');
+        if (title) title.textContent = 'Suppression du projet en cours...';
+        if (subtitle) subtitle.textContent = `Suppression du projet "${projectName}" du tenant "${tenantName}". Merci de patienter.`;
+        loadingOverlay.style.display = 'block';
+    }
+    
+    // Trouver et modifier le bouton
+    const deleteBtn = event.target.closest('button');
+    if (deleteBtn) {
+        deleteBtn.disabled = true;
+        deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span class="btn-text">Suppression...</span>';
+    }
+    
+    // Soumettre le formulaire
+    const form = event.target.closest('form');
+    if (form) {
+        form.submit();
+    }
+    
+    return false;
+}

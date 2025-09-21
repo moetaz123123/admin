@@ -1,0 +1,3783 @@
+}
+
+.subscription-warning { 
+  background-color: #fef3c7; 
+  color: #92400e; 
+}
+
+.subscription-expired { 
+  background-color: #fee2e2; 
+  color: #991b1b; 
+}
+
+.subscription-never { 
+  background-color: #f3f4f6; 
+  color: #6b7280; 
+}
+
+.date-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.date-badge.recent {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.date-badge.never {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.git-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.git-up-to-date {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.git-behind {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.git-no-info {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+/* ===== COUNTDOWN BLOCKS ===== */
+.countdown-blocks {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.countdown-block {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 32px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.countdown-block:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.countdown-number {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown-label {
+  display: block;
+  font-size: 0.5rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* ===== LOADING OVERLAY ===== */
+.loading-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 9999;
+}
+
+.loading-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* ===== DRAWER STYLES ===== */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(1px);
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.drawer-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -45%;
+  width: 45%;
+  height: 100vh;
+  background: white;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+  z-index: 1051;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+.drawer.show {
+  right: 0;
+}
+
+.drawer-header {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+
+.drawer-close {
+  position: absolute;
+  top: 2rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.drawer-content {
+  padding: 2rem;
+  height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+.drawer-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #f9fafb;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.preview-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: #475569;
+}
+
+.preview-header h6 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.preview-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.preview-icon {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-top: 0.125rem;
+}
+
+.preview-content {
+  flex: 1;
+}
+
+.preview-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+  margin-bottom: 0.125rem;
+}
+
+.preview-value {
+  font-size: 0.875rem;
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.preview-value.link {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.preview-value.link:hover {
+  text-decoration: underline;
+}
+
+/* ===== PAGINATION ===== */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* ===== UTILITIES ===== */
+.text-truncate-sm {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email-compact {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.date-compact {
+  font-size: 0.75rem !important;
+  color: #6b7280 !important;
+}
+
+.btn-text {
+  display: inline;
+}
+
+/* ===== RECHERCHE AVANCÉE ===== */
+.advanced-search-container {
+  flex: 1 1 0;
+  min-width: 320px;
+  margin-right: 1rem;
+}
+
+.search-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px 8px 0 0;
+  color: #6b7280;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.tab-btn.active {
+  color: #3b82f6;
+  background: white;
+  border-bottom: 2px solid #3b82f6;
+  margin-bottom: -0.5rem;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.advanced-search-fields {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.search-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.search-row:last-child {
+  margin-bottom: 0;
+}
+
+.search-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.search-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.search-group input,
+.search-group select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+}
+
+.search-group input:focus,
+.search-group select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.search-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.search-actions .btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.advanced-search-results {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 1024px) {
+  .admin-header {
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+
+  .admin-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .admin-header .row {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .header-actions {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .btn-add-project {
+    width: auto;
+    margin: 0;
+  }
+  
+  .btn-logout {
+    margin-left: 0;
+  }
+
+  /* Hide desktop table, show mobile cards */
+  .responsive-table-wrapper {
+    display: none;
+  }
+
+  .mobile-card-container {
+    display: block;
+  }
+
+  /* Filter controls mobile */
+  .filter-controls-flex-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  .filter-search {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  .control-buttons {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  .control-buttons .btn {
+    width: 100%;
+    margin: 0.15rem 0;
+    max-width: 220px;
+  }
+
+  .drawer {
+    width: 100%;
+    right: -100%;
+  }
+
+  /* Responsive pour la recherche avancée */
+  .search-row {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .search-group {
+    flex: none;
+  }
+  
+  .search-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .search-actions .btn {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-tabs {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .tab-btn {
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .tab-btn.active {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  
+  .advanced-search-fields {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .project-actions {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+
+  .project-meta {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .tenant-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tenant-meta {
+    align-self: flex-end;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .search-actions .btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .search-group label {
+    font-size: 0.8rem;
+  }
+  
+  .search-group input,
+  .search-group select {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+/* ===== Sticky footer layout (targeted, header-safe) ===== */
+html, body {
+  height: 100% !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+}
+/* Keep header out of flex growth */
+body > .admin-header {
+  flex: 0 0 auto !important;
+}
+/* Main content grows to push footer down */
+body > .container {
+  flex: 1 0 auto !important;
+  width: 100% !important;
+}
+
+
+
+
+
+/* --- COUNTDOWN ULTRA COMPACT MOBILE/TABLETTE/DESKTOP --- */
+@media (max-width: 9999px) {
+.countdown-blocks {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 0.09em !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  margin: 0 !important;
+  width: 100%;
+}
+.countdown-block {
+  background: none !important;
+  color: #1e40af !important;
+  min-width: unset !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  font-size: 1em !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: baseline !important;
+  flex-direction: row !important;
+  line-height: 1.1 !important;
+}
+.countdown-number {
+  font-size: 1em !important;
+  font-weight: 900 !important;
+  margin-right: 1px !important;
+  color: #1e40af !important;
+  letter-spacing: 0;
+}
+.countdown-label {
+  font-size: 1em !important;
+  font-weight: 500 !important;
+  margin: 0 8px 0 0 !important;
+  opacity: 0.8 !important;
+  letter-spacing: 0;
+  color: #3b3b3b !important;
+  text-transform: lowercase !important;
+  display: inline !important;
+  /* abréviations : j, h, m, s */
+}
+/* pas de séparateur, tout sur une ligne */
+}
+
+/* Encore plus compact pour mobile pur */
+@media (max-width: 576px) {
+.countdown-blocks {
+  gap: 0.03em !important;
+}
+.countdown-block {
+  font-size: 0.98em !important;
+}
+.countdown-label {
+  margin-right: 2px !important;
+  opacity: 0.6 !important;
+  font-size: 1em !important;
+}
+.countdown-number {
+  font-size: 1em !important;
+  font-weight: 900 !important;
+  margin-right: 0.5px !important;
+}
+}
+
+@media (max-width: 9999px) {
+.project-actions {
+  flex-direction: row !important;
+  gap: 0.75rem !important;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.project-actions .btn {
+  min-width: 52px !important;
+  padding: 0.26rem 0.5rem !important;
+  font-size: 0.75rem !important;
+  border-radius: 6px !important;
+}
+}
+/* --- TABLEAU PROJECT : PADDING & TAILLE RESPONSIVE --- */
+@media (max-width: 9999px) {
+.project-table thead th,
+.project-table td {
+  padding: 0.33rem 0.18rem !important;
+  font-size: 0.72rem !important;
+  min-width: 60px !important;
+  white-space: nowrap !important;
+}
+.project-table {
+  font-size: 0.71rem !important;
+  min-width: 370px !important;
+}
+}
+@media (max-width: 576px) {
+.project-table thead th,
+.project-table td {
+  padding: 0.75rem 0.09rem !important;
+  font-size: 0.63rem !important;
+  min-width: 42px !important;
+  white-space: nowrap !important;
+}
+.project-table {
+  font-size: 0.63rem !important;
+  min-width: 320px !important;
+}
+.project-table th.sticky-actions,
+.project-table td.sticky-actions {
+  min-width: 54px !important;
+  font-size: 0.62rem !important;
+}
+}
+/* Pour éviter que la colonne sticky "actions" ne dépasse : */
+/* Note: This is now handled by the main sticky-actions rule above */
+
+/* --- BADGES RESPONSIVE --- */
+@media (max-width: 9999px) {
+.status-badge, .subscription-badge, .git-badge, .projects-count {
+  font-size: 0.62em !important;
+  padding: 0.07em 0.18em !important;
+  border-radius: 7px !important;
+}
+}
+
+/* --- AUTRES MINI FIXES MOBILE --- */
+@media (max-width: 576px) {
+.email-compact, .date-compact {
+  font-size: 0.62em !important;
+  opacity: 0.9 !important;
+}
+}
+/* Mobile : boutons très compacts, texte masqué, icônes seules */
+@media (max-width: 576px) {
+.project-actions {
+  flex-direction: row !important;
+  gap: 0.13rem !important;
+  flex-wrap: wrap;
+}
+.project-actions .btn {
+  min-width: 38px !important;
+  padding: 0.75rem 0.25rem !important;
+  font-size: 0.68rem !important;
+  border-radius: 5px !important;
+}
+.project-actions .btn .btn-text {
+  display: none !important; /* cache le texte */
+}
+.project-actions .btn .fa,
+.project-actions .btn .fas {
+  margin-right: 0 !important;
+  font-size: 1rem !important;
+}
+}
+
+/* Project table wrapper for horizontal scrolling */
+.project-table-wrapper {
+  overflow-x: auto !important;
+  width: 100% !important;
+  padding-bottom: 10px !important; /* To ensure scrollbar is visible */
+  border-radius: 8px !important;
+  background: #f8fafc !important;
+  margin: 0.5rem !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05) !important;
+}
+
+/* Ensure the table has proper width to trigger horizontal scroll */
+.project-table {
+  min-width: 1000px !important;
+  width: 100% !important;
+  margin-bottom: 0 !important;
+}
+
+
+
+/* Sticky/fixed actions column for table actions */
+.project-table th.sticky-actions,
+.project-table td.sticky-actions {
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 15 !important;
+  background: #fff !important;
+  /* box-shadow for better visibility when scrolled */
+  box-shadow: -3px 0 8px rgba(89,151,244,0.15) !important;
+  border-left: 1px solid #dde6f3 !important;
+  min-width: 200px !important;
+}
+@media (max-width: 9999px) {
+  .project-table th.sticky-actions,
+  .project-table td.sticky-actions {
+      min-width: 110px;
+      right: 0;
+      background: #fff;
+      font-size: 0.71rem;
+  }
+}
+@media (max-width: 768px) {
+  .project-table th.sticky-actions,
+  .project-table td.sticky-actions {
+      min-width: 90px;
+      font-size: 0.66rem;
+  }
+}
+@media (max-width: 576px) {
+  .project-table th.sticky-actions,
+  .project-table td.sticky-actions {
+      min-width: 80px;
+      font-size: 0.62rem;
+  }
+}
+/* Optional: add a subtle border to separate the sticky column */
+/* Note: Border is now included in the main sticky-actions rule above */
+.countdown-blocks {
+  gap: 0.08rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-top: 0.1rem;
+}
+
+.countdown-block {
+  min-width: 22px;
+  padding: 0.08rem 0.18rem;
+  font-size: 0.57rem;
+  border-radius: 4px;
+  margin-right: 2px;
+  margin-bottom: 2px;
+}
+
+.countdown-number {
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.countdown-label {
+  font-size: 0.45rem;
+  margin-top: 0;
+  letter-spacing: 0.5px;
+}
+
+.status-badge, .subscription-badge, .git-badge, .projects-count {
+  font-size: 0.68em;
+  padding: 0.09em 0.33em;
+  border-radius: 8px;
+}
+
+.table thead th {
+  font-size: 0.77rem;
+  padding: 0.5rem 0.3rem;
+}
+.table td {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 9999px) {
+  .countdown-block {
+      min-width: 18px;
+      font-size: 0.48rem;
+      padding: 0.05rem 0.14rem;
+      border-radius: 3px;
+  }
+  .countdown-number {
+      font-size: 0.55rem;
+  }
+  .countdown-label {
+      font-size: 0.39rem;
+  }
+  .status-badge, .subscription-badge, .git-badge, .projects-count {
+      font-size: 0.6em;
+      padding: 0.07em 0.2em;
+  }
+  .table thead th, .table td {
+      font-size: 0.63rem;
+  }
+}
+
+/* TABLE RESPONSIVE AVEC BONNE VISIBILITÉ */
+
+/* Wrapper pour marges latérales */
+.responsive-table-wrapper {
+  padding-left: 2vw;
+  padding-right: 2vw;
+   padding-top: 2vw;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .responsive-table-wrapper {
+      padding-left: 1vw;
+      padding-right: 1vw;
+      padding-top: 1vw;
+
+  }
+}
+@media (max-width: 9999px) {
+  .responsive-table-wrapper {
+      padding-left: 8px;
+      padding-right: 8px;
+      padding-top: 8px;
+
+
+  }
+
+
+}
+@media (max-width: 576px) {
+  .responsive-table-wrapper {
+      padding-left: 2px;
+      padding-right: 2px;
+  }
+}
+
+/* Table responsive et lisible */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 22px rgba(0,0,0,0.1);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 760px;
+  max-width: 100%;
+  margin-bottom: 0;
+  font-size: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+
+/* Zébrage et hover pour la lisibilité */
+.table tr:nth-child(even) td {
+  background-color: #f6f8fa;
+}
+.table tr:hover td {
+  background-color: #e3f2fd;
+}
+
+/* En-tête visible */
+.table thead th {
+  background-color: #5897f4;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid #dee2e6;
+  text-align: left;
+  padding: 0.75rem 0.8rem;
+}
+
+/* Cellules */
+.table td {
+  font-size: 1rem;
+  color: #23272b;
+  vertical-align: middle;
+  background: white;
+  word-break: break-word;
+}
+
+.status-badge, .subscription-badge, .git-badge, .projects-count {
+  font-size: 0.85em;
+  padding: 0.18em 0.7em;
+}
+.email-compact, .date-compact {
+  font-size: 0.93em;
+  opacity: 0.93;
+}
+
+/* Adaptation tablettes */
+@media (max-width: 9999px) {
+  .table thead th, .table td {
+      font-size: 0.93rem;
+  }
+  .status-badge, .subscription-badge, .git-badge, .projects-count {
+      font-size: 0.78em;
+      padding: 0.14em 0.5em;
+  }
+}
+
+/* Mobile : scroll horizontal, taille réduite */
+@media (max-width: 768px) {
+  .table-container {
+      overflow-x: auto;
+  }
+  .table {
+      font-size: 0.87rem;
+      min-width: 630px;
+  }
+  .table thead th, .table td {
+      font-size: 0.82rem;
+  }
+  .status-badge, .subscription-badge, .git-badge, .projects-count {
+      font-size: 0.68em;
+      padding: 0.12em 0.35em;
+  }
+}
+
+/* Petits écrans */
+@media (max-width: 576px) {
+  .table {
+      font-size: 0.77rem;
+      min-width: 540px;
+  }
+  .table thead th, .table td {
+      font-size: 0.68rem;
+  }
+  .status-badge, .subscription-badge, .git-badge, .projects-count {
+      font-size: 0.62em;
+      padding: 0.09em 0.22em;
+  }
+  .email-compact, .date-compact {
+      font-size: 0.7em;
+  }
+}
+
+/* Texte tronqué pour colonnes étroites */
+.text-truncate-sm {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Wrapper pour gérer l'espace latéral autour de la table */
+.responsive-table-wrapper {
+  padding-left: 2vw;
+  padding-right: 2vw;
+  padding-top: 2vw;
+
+  /* Sur desktop, 2vw de chaque côté, donc un peu d'air */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .responsive-table-wrapper {
+      padding-left: 1vw;
+      padding-right: 1vw;
+  }
+}
+
+@media (max-width: 9999px) {
+  .responsive-table-wrapper {
+      padding-left: 8px;
+      padding-right: 8px;
+      padding-top: 0.5rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .responsive-table-wrapper {
+      padding-left: 2px;
+      padding-right: 2px;
+  }
+}
+
+/* Table responsive, overflow scroll sur petits écrans */
+.table-container {
+  width: 100%;
+  /* On retire le overflow: hidden ici si besoin */
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 22px rgba(0,0,0,0.1);
+  margin-left: auto;
+  margin-right: auto;
+  /* Ajoute un peu d'air sur mobile */
+}
+
+/* La table elle-même ne déborde pas */
+.table {
+  width: 100%;
+  min-width: 760px; /* Pour éviter d'écraser tout sur mobile, ajustable */
+  max-width: 100%;
+  margin-bottom: 0;
+  font-size: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: transparent;
+}
+
+/* Pour forcer la table à shrink sur mobile, mais sans coller aux bords */
+@media (max-width: 768px) {
+  .table {
+      font-size: 0.88rem;
+      min-width: 700px;
+  }
+  .table-container {
+      border-radius: 8px;
+      overflow-x: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .table {
+      font-size: 0.80rem;
+      min-width: 600px;
+  }
+  .table-container {
+      border-radius: 6px;
+  }
+}
+
+/* Pour éviter d'avoir la table collée au bord de l'écran sur mobile */
+body {
+  background-color: #f8f9fa;
+  margin: 0;
+  padding: 0;
+}
+
+/* ...le reste de votre CSS (inchangé) ... */
+:root {
+  --primary-blue: #1e40af;
+  --secondary-blue: #1e3a8a;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 70% !important;
+}
+
+
+/* Ajoutez ceci à la fin de votre CSS existant, ou dans un fichier séparé */
+
+/* === DESKTOP: Search + 3 boutons sur une seule ligne, espacés === */
+.filter-controls-flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Le search prend sa place, les boutons sont alignés à droite */
+
+.filter-controls-flex-row .filter-search {
+  flex: 1 1 0;
+  min-width: 280px;
+  margin-right: 1rem;
+}
+
+.filter-controls-flex-row .control-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.filter-controls-flex-row .control-buttons .btn {
+  min-width: 120px;
+
+ background: linear-gradient(135deg, #8284da, #1057e9);
+  white-space: nowrap;
+}
+
+
+
+
+/* === TABLETTE : Search prend 1 ligne centré, les 3 boutons ligne suivante, centrés, collés === */
+@media (max-width: 9999px) {
+  .filter-controls-flex-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+  }
+
+   
+ .input-group {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  width: 100% !important;
+ }
+
+
+  .filter-controls-flex-row .filter-search {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+  }
+
+  .filter-controls-flex-row .control-buttons {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      width: 60%;
+      gap: 0;
+  }
+
+  .filter-controls-flex-row .control-buttons .btn {
+      margin: 0 0.2rem;
+      min-width: 120px;
+  }
+}
+
+/* === MOBILE : Search sur une ligne centré, boutons chacun sur sa propre ligne, centrés, sans espace === */
+@media (max-width: 767.98px) {
+  .filter-controls-flex-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+  }
+  .filter-controls-flex-row .filter-search {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+  }
+  .filter-controls-flex-row .control-buttons {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+  }
+  .filter-controls-flex-row .control-buttons .btn {
+      width: 100%;
+      margin: 0.15rem 0;
+      max-width: 220px;
+  }
+}
+.admin-header {
+  color: white;
+  padding: 2.3rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.admin-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' fill='rgba(255,255,255,0.03)'%3e%3cdefs%3e%3cpattern id='grid' width='10' height='10' patternUnits='userSpaceOnUse'%3e%3cpath d='M 10 0 L 0 0 0 10' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='0.5'/%3e%3c/pattern%3e%3c/defs%3e%3crect width='100' height='20' fill='url(%23grid)'/%3e%3c/svg%3e") repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Pagination */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0.5rem 0.5rem;
+  background: white;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Pagination mobile et tablette - FORCER L'AFFICHAGE EN LIGNE */
+@media (max-width: 1024px) {
+  .pagination-container {
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.25rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .pagination-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 0.25rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+  
+  .display-info {
+    order: 1 !important;
+    margin-bottom: 0.5rem !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  
+  .pagination-buttons {
+    order: 2 !important;
+  }
+}
+
+.pagination-btn {
+  background: white;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Boutons de pagination responsive */
+@media (max-width: 1024px) {
+  .pagination-btn {
+    min-width: 34px !important;
+    height: 34px !important;
+    font-size: 0.85rem !important;
+    padding: 0.45rem 0.7rem !important;
+    border-radius: 17px !important;
+  }
+  
+  .pagination-dots {
+    padding: 0 0.3rem !important;
+    font-size: 0.85rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .pagination-btn {
+    min-width: 32px !important;
+    height: 32px !important;
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.6rem !important;
+    border-radius: 16px !important;
+  }
+  
+  .pagination-dots {
+    padding: 0 0.25rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+.pagination-btn:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.pagination-btn.active {
+  background: #0d6efd;
+  border-color: #8f9fb4;
+  color: white;
+}
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-dots {
+  color: #9ca3af;
+  font-weight: bold;
+  padding: 0 0.5rem;
+}
+
+.pagination-go-to {
+  display: none !important; /* SUPPRIMÉ LA CONFIRMATION GO TO PAGE */
+}
+
+.pagination-go-to input {
+  display: none !important; /* SUPPRIMÉ L'INPUT GO TO PAGE */
+}
+
+.pagination-go-to button {
+  display: none !important; /* SUPPRIMÉ LE BOUTON GO TO PAGE */
+}
+
+/* Blocs compteur colorés */
+.countdown-blocks {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  margin-top: 0.2rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.countdown-block {
+  background: linear-gradient(135deg, #0d6efd, #7c76cd);
+  color: white;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 600;
+  min-width: 32px;
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+}
+
+.countdown-block.warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.countdown-block.expired {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.countdown-number {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.countdown-label {
+  display: block;
+  font-size: 0.55rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 1px;
+}
+
+/* Contrôles d'affichage */.display-controls {
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.display-select {
+  position: relative;
+  display: inline-block;
+}
+
+.display-select select {
+  margin-left: 3.2px;
+  background: linear-gradient(135deg, #3b82f6, #1e40af) !important ;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem 0.6rem 1.2rem !important; 
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.display-select select option {
+  background: white !important;
+  color: #1e293b !important;
+  padding: 0.5rem;
+}
+
+.display-select select option:checked {
+  background: #6366f1 !important;
+  color: white !important;
+}
+
+.display-select select:hover {
+
+transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4) !important;  
+
+}
+
+.display-select select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+}
+
+.display-select::after {
+  content: '\f107';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  pointer-events: none;
+  font-size: 0.75rem;
+}
+
+.control-buttons {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-buttons .btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  white-space: nowrap;
+}
+
+.btn-expand {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-expand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+  color: white;
+}
+
+.btn-collapse {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.btn-collapse:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+  color: white;
+}
+
+.display-info {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.display-info i {
+  font-size: 0.7rem;
+}
+
+.tenant-row.hidden {
+  display: none !important;
+}
+
+/* Table styles */
+.table-container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 22px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.table {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.table thead th {
+  background-color: #5897f4;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #fff;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.btn-update {
+  background: linear-gradient(45deg, #28a745, #20c997);
+  border: none;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 0.75rem;
+}
+.btn-update:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+  color: white;
+}
+.btn-update:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-access {
+  background: #3b82f6 !important;
+  border: none;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 0.75rem;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-access:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(111, 66, 193, 0.3);
+  color: white;
+  text-decoration: none;
+}
+.btn-subscription {
+  background: linear-gradient(45deg, #17a2b8, #007bff);
+  border: none;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 0.75rem;
+}
+.btn-subscription:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+  color: white;
+}
+.btn-extend {
+  background: linear-gradient(45deg, #fd7e14, #ffc107);
+  border: none;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-size: 0.75rem;
+}
+.btn-extend:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(253, 126, 20, 0.3);
+  color: white;
+}
+.btn-add-project {
+  color: white;
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 0.8rem 2rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  border-width: 2px;
+  border: 2px solid rgba(255,255,255,0.6);
+  font-size: 1rem;
+}
+.btn-add-project:hover {
+  color: #1e40af;
+  background-color: white;
+  border-color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+}
+
+/* Badges */
+.status-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.status-active {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+.subscription-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.subscription-valid {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+.subscription-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+.subscription-expired {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+.subscription-never {
+  background-color: #e2e3e5;
+  color: #6c757d;
+}
+
+.date-badge {
+  background-color: #e9ecef;
+  color: #495057;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+}
+.date-badge.recent {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+.date-badge.never {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Table interactions */
+.tenant-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.tenant-row:hover {
+  background-color: #f8f9fa;
+}
+.tenant-row.expanded {
+  background-color: #e3f2fd;
+}
+.projects-collapse {
+  display: none;
+}
+.projects-collapse.show {
+  display: table-row-group;
+}
+.project-row {
+  background-color: #fafafa;
+  border-left: 4px solid #007bff;
+}
+.tenant-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.project-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.expand-icon {
+  transition: transform 0.3s ease;
+}
+.expand-icon.rotated {
+  transform: rotate(90deg);
+}
+.projects-count {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+.project-table {
+  margin: 0;
+  background-color: transparent;
+  font-size: 0.8rem;
+}
+.project-table thead th {
+  background-color: #5e9bef;
+  font-size: 0.75rem;
+  padding: 0.4rem;
+  border-top: 1px solid #dee2e6;
+}
+.project-table td {
+  padding: 0.5rem 0.4rem;
+  font-size: 0.8rem;
+}
+
+/* Drawer styles */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(1px);
+  z-index: 1050;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+.drawer-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: -45%;
+  width: 45%;
+  height: 100vh;
+  background: white;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+  z-index: 1051;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+.drawer.show {
+  right: 0;
+}
+
+.drawer-header {
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: white;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  overflow: hidden;
+}
+.drawer-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' fill='rgba(255,255,255,0.03)'%3e%3cdefs%3e%3cpattern id='grid' width='10' height='10' patternUnits='userSpaceOnUse'%3e%3cpath d='M 10 0 L 0 0 0 10' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='0.5'/%3e%3c/pattern%3e%3c/defs%3e%3crect width='100' height='20' fill='url(%23grid)'/%3e%3c/svg%3e") repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.drawer-header h4,
+.drawer-header p {
+  position: relative;
+  z-index: 2;
+}
+.drawer-close {
+  position: absolute;
+  top: 2rem;
+  right: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+.drawer-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+.drawer-content {
+  padding: 2rem;
+  height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+.drawer-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #f9fafb;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+/* Form styles */
+.form-floating > .form-control {
+  height: calc(3.5rem + 2px);
+  padding: 1rem 0.75rem;
+}
+.form-floating > label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  padding: 1rem 0.75rem;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transform-origin: 0 0;
+  transition: all 0.1s ease-in-out;
+}
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label {
+  transform: scale(.85) translateY(-0.5rem) translateX(0.15rem);
+}
+
+/* Preview styles */
+.preview-card {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0;
+  margin-top: 1.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transform: translateY(5px);
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+.preview-card.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+.preview-header {
+  background: #f9fafb;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.preview-header i { color: #1e40af; font-size: 1rem; }
+.preview-header h6 {
+  margin: 0;
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.875rem;
+}
+.preview-body { padding: 1rem; }
+.preview-item {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+.preview-item:last-child { margin-bottom: 0; }
+.preview-icon {
+  background: #f3f4f6;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.preview-icon i { color: #6b7280; font-size: 0.875rem; }
+.preview-content { flex: 1; min-width: 0; }
+.preview-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 0.125rem;
+}
+.preview-value {
+  color: #6b7280;
+  font-size: 0.875rem;
+  word-break: break-word;
+  margin: 0;
+}
+.preview-value.link {
+  color: #1e40af;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.preview-value.link:hover {
+  text-decoration: underline;
+}
+.preview-value.link i {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* Utility classes */
+.text-truncate-sm {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email-compact {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+.date-compact {
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+.loading-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 9999;
+}
+.loading-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.alert {
+  border-radius: 10px;
+  border: none;
+}
+
+/* ===== RESPONSIVE MOBILE STYLES ===== */
+
+/* Tablette */
+@media (max-width: 992px) {
+  .display-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+  }
+  
+  .drawer {
+      width: 70%;
+      right: -70%;
+  }
+}
+
+/* Mobile Large */
+/* ===== CONTRÔLES D'AFFICHAGE MOBILE CORRIGÉS ===== */
+
+/* Mobile Large */
+@media (max-width: 768px) {
+  /* Header mobile */
+  .admin-header {
+      padding: 1.5rem 0;
+      text-align: center;
+  }
+  
+  .admin-header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+  }
+  
+  .admin-header .row {
+      flex-direction: column;
+      text-align: center;
+  }
+  
+  .admin-header .col-md-8,
+  .admin-header .col-md-4 {
+      text-align: center;
+      margin-bottom: 1rem;
+  }
+  
+  .header-actions {
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+  }
+  
+  .btn-add-project,
+  .btn-logout {
+      width: 100%;
+      margin: 0;
+      justify-content: center;
+  }
+
+  /* ===== CONTRÔLES D'AFFICHAGE - TOUS AU MÊME NIVEAU ===== */
+  .display-controls {
+      display: flex !important;
+      flex-direction: row !important; /* Une seule ligne horizontale */
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 0.75rem !important;
+      padding: 1rem 0.5rem !important;
+      text-align: center !important;
+      flex-wrap: wrap !important;
+      border-radius: 12px !important;
+  }
+  
+  /* Select "Afficher 5" aligné avec les boutons */
+  .display-select {
+      margin: 0 !important;
+      order: 1; /* Premier élément */
+  }
+  
+  .display-select select {
+      width: auto !important;
+      min-width: 220px !important;
+      padding: 0.6rem 1.2rem 0.6rem 1.2rem !important;
+      font-size: 0.85rem !important;
+      height: 42px !important; /* Même hauteur que les boutons */
+      display: flex !important;
+      align-items: center !important;
+      background: linear-gradient(135deg, #8284da, #1057e9) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 8px !important;
+      font-weight: 500 !important;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3) !important;
+  }
+  
+  /* Boutons de contrôle alignés */
+  .control-buttons {
+      display: flex !important;
+      gap: 0.75rem !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: 0 !important;
+      order: 2; /* Après le select */
+      flex-wrap: wrap !important;
+  }
+  
+  .control-buttons .btn {
+      padding: 0.6rem 1rem !important;
+      font-size: 0.85rem !important;
+      font-weight: 500 !important;
+      min-width: 120px !important;
+      height: 42px !important; /* Même hauteur que le select */
+      border-radius: 8px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      white-space: nowrap !important;
+      flex: none !important; /* Empêche l'étirement */
+  }
+  
+  /* Masquer les infos d'affichage sur mobile ou les placer en dessous */
+  .display-info {
+      display: none !important; /* Ou order: 3 pour les mettre en dessous */
+  }
+
+  /* Filtre de recherche mobile */
+  .mb-4 .row {
+      gap: 1rem;
+  }
+  
+  .mb-4 .col-md-6 {
+      margin-bottom: 1rem;
+  }
+
+  /* Bouton ajouter projet mobile */
+  .btn-add-project {
+      padding: 0.6rem 1.5rem;
+      font-size: 0.9rem;
+      width: auto;
+      margin: 0 auto;
+      display: block;
+  }
+
+  /* Table mobile */
+  .table-container {
+      border-radius: 8px;
+      overflow-x: auto;
+  }
+  
+  .table {
+      font-size: 0.8rem;
+      min-width: 700px;
+  }
+
+  .table thead th {
+      padding: 0.5rem 0.3rem;
+      font-size: 0.7rem;
+      white-space: nowrap;
+  }
+
+  .table td {
+      font-size: 0.75rem;
+  }
+
+  /* Compacter les badges sur mobile */
+  .subscription-badge, .status-badge {
+      font-size: 0.65rem;
+      padding: 0.1rem 0.3rem;
+  }
+  
+  .projects-count {
+      font-size: 0.65rem;
+      padding: 0.1rem 0.3rem;
+  }
+  
+  .date-compact {
+      font-size: 0.65rem;
+  }
+  
+  .email-compact {
+      font-size: 0.7rem;
+  }
+
+  /* Actions compactes sur mobile */
+  .tenant-actions,
+  .project-actions {
+      gap: 0.2rem;
+      flex-direction: column;
+      align-items: center;
+  }
+
+  .btn-update,
+  .btn-access,
+  .btn-subscription,
+  .btn-extend {
+      padding: 0.3rem 0.5rem;
+      font-size: 0.7rem;
+      min-width: 80px;
+  }
+
+  /* Blocs countdown compacts */
+  .countdown-blocks {
+      gap: 0.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+  }
+  
+  .countdown-block {
+      min-width: 28px;
+      padding: 0.15rem 0.25rem;
+      font-size: 0.6rem;
+  }
+  
+  .countdown-number {
+      font-size: 0.65rem;
+  }
+  
+  .countdown-label {
+      font-size: 0.5rem;
+  }
+
+  /* Drawer mobile */
+  .drawer {
+      width: 100%;
+      right: -100%;
+  }
+
+    /* Pagination mobile */
+.pagination-container {
+  padding: 0.75rem 1.5rem;
+  gap: 0.25rem;
+}
+  
+  .pagination-btn {
+      min-width: 32px;
+      height: 32px;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.5rem;
+  }
+  
+  .pagination-go-to {
+      margin-left: 0.5rem;
+      padding-left: 0.5rem;
+  }
+
+  /* Table de projets dans drawer */
+  .project-table {
+      font-size: 0.7rem;
+  }
+  
+  .project-table thead th,
+  .project-table td {
+      padding: 0.3rem 0.2rem;
+      font-size: 0.65rem;
+  }
+}
+
+/* Mobile Small - Adaptation pour petits écrans */
+@media (max-width: 576px) {
+  /* Contrôles d'affichage empilés si nécessaire */
+
+  .filter-controls-flex-row {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+  }
+  .filter-controls-flex-row .filter-search {
+      width: 100%;
+      max-width: 350px;
+      margin: 0 auto;
+  }
+  .filter-controls-flex-row .control-buttons {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+  }
+  .filter-controls-flex-row .control-buttons .btn {
+      width: 100%;
+      margin: 0.15rem 0;
+      min-width: 200px;
+  }
+}
+
+
+
+/* Mobile très petit - Boutons en colonne */
+@media (max-width: 380px) {
+  .control-buttons {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+  }
+  
+  .control-buttons .btn {
+      width: 100% !important;
+      max-width: 200px !important;
+      margin: 0 auto !important;
+  }
+  
+  .header-actions {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+      max-width: 280px !important;
+  }
+  
+  .btn-add-project,
+  .btn-logout {
+      width: 100% !important;
+      margin: 0 !important;
+      font-size: 0.8rem !important;
+      padding: 0.6rem 1rem !important;
+  }
+  
+  .pagination-container {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+      padding: 1rem !important;
+  }
+  
+  .pagination-buttons {
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 0.2rem !important;
+  }
+  
+  footer {
+      background: #f1f3f4 !important;
+      padding: 0.5rem 0 !important;
+      font-size: 0.75rem !important;
+      border-top: 1px solid #dadce0 !important;
+  }
+}
+/* Landscape mobile optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  .admin-header {
+      padding: 0.75rem 0;
+  }
+  
+  .admin-header h1 {
+      font-size: 1.25rem;
+  }
+  
+  .header-actions {
+      flex-direction: row !important;
+      gap: 0.5rem !important;
+      max-width: none !important;
+  }
+  
+  .btn-add-project,
+  .btn-logout {
+      width: auto !important;
+      padding: 0.5rem 1rem !important;
+      font-size: 0.8rem !important;
+  }
+  
+  .display-controls {
+      flex-direction: row;
+      padding: 0.5rem;
+  }
+  
+  .control-buttons {
+      flex-direction: row;
+  }
+  
+  .drawer-content {
+      padding: 1rem;
+  }
+  
+  .pagination-container {
+      flex-direction: row !important;
+      padding: 0.5rem !important;
+  }
+}
+
+/* Styles pour les badges Git */
+.git-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.git-up-to-date {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.git-behind {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.git-no-info {
+  background-color: #e2e3e5;
+  color: #6c757d;
+  border: 1px solid #ced4da;
+}
+
+/* Version mobile pour les badges Git */
+@media (max-width: 768px) {
+  .git-badge {
+      font-size: 0.65rem;
+      padding: 0.1rem 0.3rem;
+  }
+}
+/* === Contrôle d'affichage responsive pour les filtres === */
+
+/* --- COUNTDOWN : Style desktop partout, juste font-size adapté --- */
+
+/* Style par défaut (mobile/tablette) */
+/* === COUNTDOWN : FLAT & ULTRA COMPACT, ABRÉVIATIONS, PARTOUT === */
+.countdown-blocks {
+display: flex !important;
+flex-direction: row !important;
+gap: 0.22em !important;
+flex-wrap: nowrap !important;
+justify-content: flex-start !important;
+align-items: center !important;
+margin: 0 !important;
+width: 100%;
+background: none !important;
+box-shadow: none !important;
+}
+.countdown-block {
+background: none !important;
+color: #1e40af !important;
+min-width: unset !important;
+padding: 0 !important;
+border-radius: 0 !important;
+box-shadow: none !important;
+margin: 0 !important;
+font-size: 1em !important;
+font-weight: 600 !important;
+display: flex !important;
+align-items: baseline !important;
+flex-direction: row !important;
+line-height: 1.1 !important;
+}
+.countdown-number {
+font-size: 1.09em !important;
+font-weight: 900 !important;
+margin-right: 1.5px !important;
+color: #1e40af !important;
+letter-spacing: 0;
+display: inline !important;
+}
+.countdown-label {
+font-size: 1em !important;
+font-weight: 500 !important;
+margin: 0 10px 0 0 !important;
+opacity: 0.8 !important;
+letter-spacing: 0;
+color: #3b3b3b !important;
+text-transform: lowercase !important;
+display: inline !important;
+}
+/* Plus compact sur mobile */
+@media (max-width: 9999px) {
+.countdown-blocks {
+  gap: 0.09em !important;
+}
+.countdown-block {
+  font-size: 0.98em !important;
+}
+.countdown-label {
+  margin-right: 4px !important;
+  opacity: 0.6 !important;
+  font-size: 0.96em !important;
+}
+.countdown-number {
+  font-size: 1em !important;
+  margin-right: 0.5px !important;
+}
+}
+/* Plus grand sur desktop */
+@media (min-width: 1200px) {
+.countdown-block {
+  font-size: 1.22em !important;
+}
+.countdown-number {
+  font-size: 1.18em !important;
+}
+.countdown-label {
+  font-size: 1.09em !important;
+  margin-right: 13px !important;
+}
+}
+@media (max-width: 576px) {
+.project-actions .btn .btn-text {
+  display: none !important; /* cache le texte */
+}
+.project-actions .btn .fa,
+.project-actions .btn .fas {
+  margin-right: 0 !important;
+  font-size: 1.15em !important;
+  vertical-align: middle;
+}
+.project-actions .btn {
+  min-width: 38px !important;
+  padding: 0.36em 0.36em !important;
+  font-size: 0.75em !important;
+  border-radius: 5px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+}
+
+
+@media (max-width: 576px) {
+  .project-actions {
+      flex-direction: column !important;
+  }
+}
+@media (max-width: 576px) {
+  .project-actions {
+      flex-direction: row !important;
+  }
+}
+
+/* ===== NOUVEAU DESIGN DESKTOP MODERNE OPTIMISÉ ===== */
+@media (min-width: 1025px) {
+/* Container principal avec gradient moderne */
+body {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e6f3ff 50%, #f0f9ff 100%) !important;
+  min-height: 100vh !important;
+}
+
+/* Header moderne avec design épuré */
+.admin-header {
+  border-radius: 0 0 24px 24px !important;
+  box-shadow: 0 20px 40px rgba(30, 64, 175, 0.15) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 1.5rem 0 !important;
+}
+
+/* Container principal avec design moderne */
+.container-fluid {
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding: 0 2rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100% !important;
+}
+
+/* Carte globale pour tout le contenu */
+.global-table-card {
+  background: white !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Contrôles de filtrage modernes - INTÉGRÉS DANS LA CARTE GLOBALE */
+.filter-controls-flex-row {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0.5rem !important;
+  margin-bottom: 0 !important;
+}
+
+/* Recherche moderne - AMÉLIORÉE */
+.filter-search .input-group {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 400px !important;
+}
+
+.filter-search .form-control {
+  border: none !important;
+  padding: 0.875rem 1rem !important;
+  font-size: 0.95rem !important;
+  background: white !important;
+  font-weight: 500 !important;
+}
+
+.filter-search .form-control:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
+  border-color: #3b82f6 !important;
+  outline: none !important;
+}
+
+.filter-search .form-control::placeholder {
+  color: #9ca3af !important;
+  font-weight: 400 !important;
+}
+
+.filter-search .btn-outline-secondary {
+  background: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+  color: #6b7280 !important;
+  transition: all 0.3s ease !important;
+}
+
+.filter-search .btn-outline-secondary:hover {
+  background: #e5e7eb !important;
+  border-color: #9ca3af !important;
+  color: #374151 !important;
+}
+
+.filter-search .input-group-text {
+  background: linear-gradient(135deg, #3b82f6, #1e40af) !important;
+  border: none !important;
+  color: white !important;
+  padding: 0.875rem 1rem !important;
+}
+
+/* Boutons de contrôle modernes - UN SEUL BOUTON TOGGLE */
+.control-buttons {
+  display: flex !important;
+  gap: 1rem !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+}
+
+.control-buttons .btn {
+  background: linear-gradient(135deg, #3b82f6, #1e40af) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.6rem 1.2rem !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.3s ease !important;
+  min-width: 120px !important;
+}
+
+.control-buttons .btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Cacher les boutons séparés, montrer seulement le toggle */
+.btn-expand, .btn-collapse {
+  display: none !important;
+}
+
+/* Nouveau bouton toggle */
+.btn-toggle-view {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Design des cartes client modernes */
+.tenant-row {
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  margin-bottom: 1rem !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+}
+
+.tenant-row:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* En-tête de carte client */
+.tenant-row > td:first-child {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Icône d'expansion moderne */
+.expand-icon {
+  color: #3b82f6 !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+  padding: 0.4rem !important;
+  border-radius: 6px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.expand-icon.rotated {
+  transform: rotate(90deg) !important;
+  background: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Nom du client */
+.tenant-row strong {
+  font-weight: 700 !important;
+  margin-left: 0.75rem !important;
+}
+
+/* Compteur de projets - SUPPRIMÉ DE LA COLONNE TENANT */
+.projects-count {
+  display: none !important;
+}
+
+/* Email du client */
+.email-compact {
+  color: #64748b !important;
+  font-size: 0.9rem !important;
+  margin-top: 0.25rem !important;
+  margin-left: 3rem !important;
+}
+
+/* Section des projets */
+.projects-collapse {
+  background: white !important;
+  overflow-x: auto !important; /* SCROLL HORIZONTAL UNIQUEMENT SUR LES PROJETS */
+  overflow-y: hidden !important;
+  width: 100% !important;
+}
+
+.project-table-wrapper {
+  background: white !important;
+  border-radius: 0 !important;
+  padding: 1.5rem 1.5rem 0 1.5rem !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  width: 100% !important;
+  position: relative !important;
+}
+
+/* Scrollbar personnalisée pour le scroll horizontal - UNIQUEMENT SUR LES PROJETS */
+.projects-collapse::-webkit-scrollbar {
+  height: 8px !important;
+  display: block !important;
+}
+
+.projects-collapse::-webkit-scrollbar-track {
+  background: #f1f5f9 !important;
+  border-radius: 4px !important;
+}
+
+.projects-collapse::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border-radius: 4px !important;
+}
+
+.projects-collapse::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8 !important;
+}
+
+.projects-collapse {
+  -ms-overflow-style: auto !important;
+  scrollbar-width: thin !important;
+}
+
+/* Tableau des projets moderne - RESPONSIVE AVEC SCROLL HORIZONTAL */
+.project-table {
+  background: white !important;
+  border-radius: 0 !important; /* SUPPRIMÉ POUR LA CARTE GLOBALE */
+  box-shadow: none !important; /* SUPPRIMÉ POUR LA CARTE GLOBALE */
+  overflow: visible !important;
+  width: 100% !important;
+  min-width: 900px !important;
+  table-layout: fixed !important;
+  margin: 0 !important;
+}
+
+/* Définir les largeurs des colonnes pour une meilleure répartition */
+.project-table th:nth-child(1), .project-table td:nth-child(1) { width: 20% !important; } /* Nom du projet */
+.project-table th:nth-child(2), .project-table td:nth-child(2) { width: 18% !important; } /* Abonnement */
+.project-table th:nth-child(3), .project-table td:nth-child(3) { width: 15% !important; } /* Créé le */
+.project-table th:nth-child(4), .project-table td:nth-child(4) { width: 15% !important; } /* Dernière MAJ */
+.project-table th:nth-child(5), .project-table td:nth-child(5) { width: 12% !important; } /* Version Git */
+.project-table th:nth-child(6), .project-table td:nth-child(6) { width: 20% !important; } /* Actions */
+
+.project-table thead th {
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 0.5rem !important;
+  border: none !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 10 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.project-table tbody td {
+  padding: 0.5rem 0.5rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  vertical-align: middle !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.project-table tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+/* Nom du projet */
+.status-badge.status-active {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
+  padding: 0.3rem 0.6rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Badges d'abonnement modernes */
+.subscription-badge {
+  padding: 0.3rem 0.6rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.subscription-badge.subscription-valid {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
+}
+
+.subscription-badge.subscription-warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: white !important;
+}
+
+.subscription-badge.subscription-expired {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: white !important;
+}
+
+/* Compteurs de temps modernes - MINIMISÉS */
+.countdown-blocks {
+  display: flex !important;
+  gap: 0.25rem !important;
+  margin-top: 0.25rem !important;
+}
+
+.countdown-block {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #1e40af !important;
+  padding: 0.15rem 0.3rem !important;
+  border-radius: 4px !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  min-width: 20px !important;
+  text-align: center !important;
+}
+
+.countdown-number {
+  font-weight: 700 !important;
+  color: #1e40af !important;
+  font-size: 0.7rem !important;
+}
+
+.countdown-label {
+  font-size: 0.6rem !important;
+  opacity: 0.8 !important;
+}
+
+/* Badges de date */
+.date-badge {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #1e40af !important;
+  padding: 0.3rem 0.6rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+.date-badge.recent {
+  background: rgba(16, 185, 129, 0.1) !important;
+  color: #059669 !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Badges Git */
+.git-badge {
+  padding: 0.3rem 0.6rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border: none !important;
+}
+
+.git-badge.git-up-to-date {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
+}
+
+.git-badge.git-behind {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: white !important;
+}
+
+.git-badge.git-no-info {
+  background: rgba(107, 114, 128, 0.1) !important;
+  color: #6b7280 !important;
+  border: 1px solid rgba(107, 114, 128, 0.2) !important;
+}
+
+/* Actions modernes - BOUTONS MINIMISÉS ET STICKY */
+.project-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 0.3rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  max-width: 100% !important;
+  min-width: 180px !important;
+}
+
+.project-actions .btn {
+  padding: 0.4rem 0.6rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  min-width: 50px !important;
+  max-width: 60px !important;
+  white-space: nowrap !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.3px !important;
+  position: relative !important;
+  z-index: 10 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  flex-shrink: 0 !important;
+}
+
+/* Améliorer l'affichage des icônes dans les boutons */
+.project-actions .btn i {
+  font-size: 0.8rem !important;
+  margin-right: 0.2rem !important;
+}
+
+/* Masquer le texte des boutons sur desktop pour économiser l'espace */
+.project-actions .btn .btn-text {
+  display: none !important;
+}
+
+/* Améliorer les tooltips pour les boutons d'action */
+.project-actions .btn[title]:hover::after {
+  content: attr(title) !important;
+  position: absolute !important;
+  bottom: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: white !important;
+  padding: 0.4rem 0.8rem !important;
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  z-index: 1000 !important;
+  margin-bottom: 0.5rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  pointer-events: none !important;
+}
+
+/* Assurer que les boutons d'action restent toujours visibles */
+.project-actions .btn {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.project-actions .btn:hover {
+  z-index: 20 !important;
+}
+
+/* Améliorer la visibilité des boutons dans la colonne sticky */
+.sticky-actions .project-actions {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 6px !important;
+  padding: 0.25rem !important;
+}
+
+/* Améliorer la responsivité de la table avec scroll horizontal */
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .project-table th:nth-child(1), .project-table td:nth-child(1) { width: 18% !important; }
+  .project-table th:nth-child(2), .project-table td:nth-child(2) { width: 16% !important; }
+  .project-table th:nth-child(3), .project-table td:nth-child(3) { width: 14% !important; }
+  .project-table th:nth-child(4), .project-table td:nth-child(4) { width: 14% !important; }
+  .project-table th:nth-child(5), .project-table td:nth-child(5) { width: 10% !important; }
+  .project-table th:nth-child(6), .project-table td:nth-child(6) { width: 18% !important; }
+  
+  /* Assurer que la colonne actions reste visible */
+  .project-table th.sticky-actions,
+  .project-table td.sticky-actions {
+    min-width: 180px !important;
+    max-width: 180px !important;
+  }
+}
+
+@media (min-width: 1401px) {
+  .project-table th:nth-child(1), .project-table td:nth-child(1) { width: 22% !important; }
+  .project-table th:nth-child(2), .project-table td:nth-child(2) { width: 20% !important; }
+  .project-table th:nth-child(3), .project-table td:nth-child(3) { width: 16% !important; }
+  .project-table th:nth-child(4), .project-table td:nth-child(4) { width: 16% !important; }
+  .project-table th:nth-child(5), .project-table td:nth-child(5) { width: 14% !important; }
+  .project-table th:nth-child(6), .project-table td:nth-child(6) { width: 22% !important; }
+  
+  /* Assurer que la colonne actions reste visible */
+  .project-table th.sticky-actions,
+  .project-table td.sticky-actions {
+    min-width: 200px !important;
+    max-width: 200px !important;
+  }
+}
+
+/* Styles spécifiques pour les écrans plus petits avec scroll horizontal */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .project-table {
+    min-width: 1000px !important;
+  }
+  
+  .project-actions .btn {
+    min-width: 45px !important;
+    max-width: 55px !important;
+    font-size: 0.65rem !important;
+  }
+}
+
+/* Améliorer la visibilité des boutons spécifiques */
+.btn-access {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
+}
+
+.btn-access:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+}
+
+.btn-update {
+  background: linear-gradient(135deg, #3b82f6, #1e40af) !important;
+  color: white !important;
+}
+
+.btn-update:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+.btn-subscription {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: white !important;
+}
+
+.btn-subscription:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4) !important;
+}
+
+/* Bouton d'ajout de projet */
+.btn-add-project {
+  background: linear-gradient(135deg, #3b82f6, #1e40af) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-add-project:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Sticky actions - CORRIGÉ ET AMÉLIORÉ POUR SCROLL HORIZONTAL */
+.project-table th.sticky-actions,
+.project-table td.sticky-actions {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 50 !important;
+  background: white !important;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.15) !important;
+  border-left: 2px solid #3b82f6 !important;
+  min-width: 200px !important;
+  max-width: 200px !important;
+  padding: 0.5rem 0.5rem !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* Assurer que le sticky fonctionne dans le contexte de scroll des projets */
+.projects-collapse .project-table th.sticky-actions,
+.projects-collapse .project-table td.sticky-actions {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  right: 0 !important;
+  z-index: 60 !important; /* Z-index plus élevé pour les projets */
+}
+
+.project-table th.sticky-actions {
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0) !important;
+  font-weight: 700 !important;
+  color: #1e293b !important;
+  backdrop-filter: blur(10px) !important;
+  z-index: 51 !important;
+}
+
+/* Assurer que le sticky fonctionne correctement avec scroll horizontal */
+.project-table-wrapper {
+  position: relative !important;
+  overflow: visible !important; /* PAS DE SCROLL SUR LE WRAPPER PRINCIPAL */
+}
+
+.project-table {
+  position: relative !important;
+  min-width: 900px !important; /* Cohérence avec la définition plus haut */
+}
+
+/* Container principal pour le scroll horizontal */
+.table-container {
+  overflow: visible !important;
+  position: relative !important;
+}
+
+/* Footer desktop - style moderne avec effet glassmorphism */
+footer {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  background: #f1f3f4 !important;
+  backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+  z-index: 100 !important;
+  font-size: 0.8rem !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Footer desktop - style pour les grands écrans */
+@media (min-width: 1025px) {
+  footer {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(15px) !important;
+    border-top: 1px solid rgba(59, 130, 246, 0.2) !important;
+    padding: 0.75rem 0 !important;
+    font-size: 0.85rem !important;
+    box-shadow: 0 -8px 32px rgba(59, 130, 246, 0.1) !important;
+  }
+  
+  footer small {
+    color: #3b82f6 !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* Footer responsive - style différent du desktop sur mobile et tablette */
+@media (max-width: 1024px) {
+
+
+    footer {
+      background: #f1f3f4 !important;
+      padding: 0.5rem 0 !important;
+      font-size: 0.75rem !important;
+      margin-top: 0.75rem !important;
+      border-top: 1px solid #dadce0 !important;
+  } 
+  
+  footer small {
+    color: #6c757d !important;
+    font-weight: 500 !important;
+  }
+}
+
+/* Footer mobile spécifique */
+@media (max-width: 768px) {
+  footer {
+    background: #f8f9fa !important;
+    padding: 0.75rem 0 !important;
+    font-size: 0.8rem !important;
+    margin-top: 1rem !important;
+    border-top: 1px solid #dee2e6 !important;
+  }
+}
+
+/* Masquer les statistiques */
+.stats-container {
+  display: none !important;
+}
+
+/* Pagination intégrée dans la carte globale */
+.pagination-container {
+  margin-bottom: 0 !important;
+  margin-top: 0 !important;
+  border-radius: 0 !important;
+  border-top: 1px solid #e5e7eb !important;
+  background: #f8fafc !important;
+  box-shadow: none !important;
+  width: 100% !important;
+  padding: 0.5rem 0.5rem !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+/* Message d'affichage à gauche */
+.display-info {
+  font-size: 0.875rem !important;
+  color: #6b7280 !important;
+  font-weight: 500 !important;
+}
+
+/* Pagination à droite */
+.pagination-buttons {
+  display: flex !important;
+  gap: 0.5rem !important;
+  align-items: center !important;
+}
+
+/* Style pour l'affichage du nombre de projets - SEULEMENT DANS LA COLONNE PROJETS */
+.projects-count-display {
+  background: linear-gradient(135deg, #3b82f6, #1e40af) !important;
+  color: white !important;
+  padding: 0.4rem 0.8rem !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.projects-count-display:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+.projects-count-display strong {
+  font-weight: 800 !important;
+  margin: 0 0.2rem !important;
+}
+
+/* ===== RECHERCHE AVANCÉE - STYLES COMPLÉMENTAIRES ===== */
+
+/* Container principal de recherche avancée */
+.advanced-search-container {
+    flex: 1 1 0;
+    min-width: 68% !important;
+    margin-right: 1rem;
+}
+
+/* Onglets de recherche */
+.search-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 0.5rem;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px 8px 0 0;
+    color: #6b7280;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tab-btn:hover {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.tab-btn.active {
+    color: #3b82f6;
+    background: white;
+    border-bottom: 2px solid #3b82f6;
+    margin-bottom: -0.5rem;
+}
+
+/* Contenu des onglets */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Champs de recherche avancée */
+.advanced-search-fields {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.search-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-row:last-child {
+    margin-bottom: 0;
+}
+
+.search-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.search-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    margin: 0;
+}
+
+.search-group input,
+.search-group select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.search-group input:focus,
+.search-group select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Actions de recherche */
+.search-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.search-actions .btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    min-width: 120px;
+}
+
+/* Résultats de recherche avancée */
+.advanced-search-results {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Responsive pour la recherche avancée */
+@media (max-width: 1024px) {
+    .search-row {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .search-group {
+        flex: none;
+    }
+    
+    .search-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .search-actions .btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-tabs {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .tab-btn {
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .tab-btn.active {
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .advanced-search-fields {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .search-actions .btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .search-group label {
+        font-size: 0.8rem;
+    }
+    
+    .search-group input,
+    .search-group select {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.6rem;
+    }
+}
+
+/* ===== STYLES MANQUANTS POUR LA RECHERCHE SIMPLIFIÉE ===== */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.search-stats {
+    font-size: 14px;
+    color: #6c757d;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Responsive pour les actions de recherche */
+@media (max-width: 576px) {
+    .search-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .search-actions .btn {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+}
+
+
+
+
+
+
+ @media (max-width: 1024px) {
+  .filter-controls-flex-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 1rem !important;
+  }
+  
+  .filter-search {
+      min-width: auto !important;
+      margin-right: 0 !important;
+  }
+  
+  .control-buttons {
+      flex-direction: row !important;
+      gap: 0.5rem !important;
+      justify-content: center !important;
+  }
+
+  .control-buttons .btn {
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+  }
+
+  .header-actions {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+      max-width: 280px !important;
+  }
+
+  .btn-add-project,
+  .btn-logout {
+      width: 100% !important;
+      margin: 0 !important;
+      font-size: 0.8rem !important;
+      padding: 0.6rem 1rem !important;
+  }
+
+  .pagination-container {
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+      padding: 1rem !important;
+  }
+
+  .pagination-buttons {
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 0.2rem !important;
+  }
+
+  footer {
+      background: #f1f3f4 !important;
+      padding: 0.5rem 0 !important;
+      font-size: 0.75rem !important;
+      margin-top: 0.75rem !important;
+      border-top: 1px solid #dadce0 !important;
+  }
+}
+
+/* ===== STYLES POUR LES BOUTONS DE SUPPRESSION DE TENANT ===== */
+
+.tenant-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.d-flex.align-items-center.justify-content-between {
+    justify-content: space-around !important;
+}
+
+.delete-tenant-btn {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.delete-tenant-btn:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.delete-tenant-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(220, 53, 69, 0.3);
+}
+
+.delete-tenant-btn .btn-text {
+    margin-left: 0.25rem;
+}
+
+/* Styles pour la vue mobile */
+.tenant-actions-mobile {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.tenant-actions-mobile .delete-tenant-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.tenant-actions-mobile .delete-tenant-btn .btn-text {
+    display: none;
+}
+
+/* Responsive pour les actions de tenant */
+@media (max-width: 768px) {
+    .tenant-actions .delete-tenant-btn .btn-text {
+        display: none;
+    }
+    
+    .tenant-actions .delete-tenant-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Animation pour le bouton de suppression */
+.delete-tenant-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.delete-tenant-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.delete-tenant-btn:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+/* Style pour empêcher la propagation du clic */
+.tenant-actions,
+.tenant-actions-mobile {
+    pointer-events: auto;
+}
+
+.tenant-row .d-flex.align-items-center.justify-content-between {
+    pointer-events: auto;
+}
+
+.tenant-header .tenant-info {
+    cursor: pointer;
+}
+
+.tenant-header .tenant-info:hover {
+    opacity: 0.8;
+}
+
+
+
+/* ===== FIXES: Footer visibility and table width/centering ===== */
+/* Restore visibility of small text elements (footer, hints, etc.) */
+.small, small {
+    font-size: 0.875em !important; /* override earlier 0em rule */
+}
+
+/* Desktop: center the table container and cap width to ~85% of page */
+@media (min-width: 1025px) {
+  .table-container {
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Keep full width on tablets/mobiles for responsiveness */
+@media (max-width: 1024px) {
+  .table-container {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* ===== SEARCH BAR TWEAKS ===== */
+.filter-search .form-control,
+.filter-search .input-group-text,
+.filter-search .btn-outline-secondary {
+  height: 36px !important;
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+
+.filter-search .search-info {
+  margin-top: 0.25rem !important;
+  text-align: left !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+/* ===== MAIN TABLE WIDTH BEHAVIOR (percentage, no max/min caps) ===== */
+.table {
+  width: 100% !important; /* fill the centered container */
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* ===== HEADER BUTTONS: same width for Add Project and Logout ===== */
+.admin-header .btn-add-project,
+.admin-header .btn-logout {
+  width: 186px !important; /* equalize widths */
+}
+
+/* Ensure search container places info right under the input on one column */
+.filter-controls-flex-row .filter-search {
+  display: block !important;
+}
+.filter-controls-flex-row .filter-search .input-group {
+  width: 100% !important;
+}
+.filter-controls-flex-row .filter-search .search-info {
+  margin-top: 0.35rem !important;
+}
+
+/* Global card width and centering on desktop */
+@media (min-width: 1025px) {
+  .global-table-card {
+    width: 95% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* Unify control button and select sizes */
+.control-buttons .btn,
+.display-select select {
+  width: 186px !important;
+  height: 36px !important;
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+}
+
+
+@media (min-width: 1400px) {
+    .container, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+        max-width: 98% !important;
+    }
+}
